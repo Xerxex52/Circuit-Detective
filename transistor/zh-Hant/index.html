@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091c1b">
+  <title>為什麼波峰變平了？ · Circuit Detective</title>
+  <meta name="description" content="電晶體 Q1 會放大訊號。輸入波形很平滑，輸出的波峰卻被削平了。你能讓它恢復原本的形狀嗎？">
+  <link rel="canonical" href="https://xerxex52.github.io/Circuit-Detective/transistor/zh-Hant/">
+  <link rel="alternate" hreflang="fr" href="https://xerxex52.github.io/Circuit-Detective/transistor/fr/">
+  <link rel="alternate" hreflang="en" href="https://xerxex52.github.io/Circuit-Detective/transistor/en/">
+  <link rel="alternate" hreflang="de" href="https://xerxex52.github.io/Circuit-Detective/transistor/de/">
+  <link rel="alternate" hreflang="es" href="https://xerxex52.github.io/Circuit-Detective/transistor/es/">
+  <link rel="alternate" hreflang="pt-PT" href="https://xerxex52.github.io/Circuit-Detective/transistor/pt-PT/">
+  <link rel="alternate" hreflang="ja" href="https://xerxex52.github.io/Circuit-Detective/transistor/ja/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://xerxex52.github.io/Circuit-Detective/transistor/zh-Hant/">
+  <meta property="og:title" content="為什麼波峰變平了？ · Circuit Detective">
+  <meta property="og:description" content="電晶體 Q1 會放大訊號。輸入波形很平滑，輸出的波峰卻被削平了。你能讓它恢復原本的形狀嗎？">
+  <meta property="og:image" content="https://xerxex52.github.io/Circuit-Detective/assets/transistor-q1.webp">
+  <link rel="icon" href="../../assets/icon.webp"><link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../challenge.css"><script defer src="../challenge.js"></script>
+</head>
+<body class="challenge">
+<header><div class="challenge-bar">
+  <a class="brand" href="../../zh-Hant/index.html" aria-label="Circuit Detective · 首頁"><img src="../../assets/icon.webp" alt="" width="38" height="38"><span>Circuit <b>Detective</b></span></a>
+  <details class="locale-picker"><summary aria-label="語言 · 繁體中文">繁體中文 <span aria-hidden="true">⌄</span></summary><nav aria-label="語言"><a href="../fr/index.html" lang="fr" hreflang="fr">Français</a>
+<a href="../en/index.html" lang="en" hreflang="en">English</a>
+<a href="../de/index.html" lang="de" hreflang="de">Deutsch</a>
+<a href="../es/index.html" lang="es" hreflang="es">Español</a>
+<a href="../pt-PT/index.html" lang="pt-PT" hreflang="pt-PT">Português (Portugal)</a>
+<a href="../ja/index.html" lang="ja" hreflang="ja">日本語</a>
+<a href="../zh-Hant/index.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></nav></details>
+</div></header>
+<main class="bench">
+  <div class="case-file">
+    <h1>為什麼波峰變平了？</h1>
+    <p class="brief">電晶體 Q1 會放大訊號。輸入波形很平滑，輸出的波峰卻被削平了。你能讓它恢復原本的形狀嗎？</p>
+    <figure class="board"><img src="../../assets/transistor-q1.webp" width="900" height="725" alt="遊戲電路板上，探棒正靠近電晶體 Q1 的集極。"></figure>
+  </div>
+  <section class="instrument" aria-labelledby="instrument-label">
+    <div class="face"><h2 id="instrument-label">示波器</h2><span class="time-scale" id="scale" aria-hidden="true">×1</span></div>
+    <figure class="display">
+      <svg viewBox="0 0 640 286" role="img" aria-labelledby="trace-title trace-state">
+        <title id="trace-title">示波器 · 輸入 / 輸出</title><desc id="trace-state">電晶體 Q1 會放大訊號。輸入波形很平滑，輸出的波峰卻被削平了。你能讓它恢復原本的形狀嗎？</desc>
+        <defs><pattern id="grid" width="32" height="22" patternUnits="userSpaceOnUse"><path d="M32 0H0V22" fill="none" stroke="#304842" stroke-width="1"/></pattern></defs>
+        <rect width="640" height="286" fill="url(#grid)"/>
+        <path class="baseline" d="M0 75H640M0 210H640"/>
+        <path class="trace input" id="input-trace"/><path class="trace output" id="output-trace"/>
+        <text class="channel input" x="14" y="24">CH1 · 輸入</text>
+        <text class="channel output" x="14" y="151">CH2 · 輸出</text>
+      </svg>
+    </figure>
+    <noscript><p class="controls">請啟用 JavaScript 以操作示波器。</p></noscript>
+    <div class="controls" id="controls" hidden>
+      <div id="diagnose"><h3>你想先試哪個方法？</h3>
+        <div class="actions"><button id="zoom" type="button" aria-pressed="false" data-restore="還原顯示比例">放大波形</button>
+        <button id="adjust" class="adjust" type="button">調整電晶體</button></div>
+        <p id="zoom-tip" class="tip" role="status"></p>
+      </div>
+      <div id="tune" hidden>
+        <div class="dial-label"><label for="bias">集極靜態電壓</label><output id="volts" for="bias" aria-live="off"></output></div>
+        <input id="bias" type="range" min="1" max="8" value="8" step="0.1" aria-describedby="guide">
+        <p id="guide">移動滑桿，讓輸出波形的波峰和波谷都恢復圓滑。</p>
+      </div>
+      <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+      <div id="complete" hidden><a class="store-link" href="https://apps.apple.com/app/circuit-detective/id6813993713?pt=128969642&amp;ct=web_q1_zh-Hant&amp;mt=8">在 iPhone 或 iPad 上繼續玩 <span aria-hidden="true">↗</span></a></div>
+      <button id="restart" class="restart" type="button" hidden>↻ &nbsp;再玩一次</button>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="messages">{"zoomHint":"看看變平的波峰。放大後可以看清楚問題。試著調整電晶體，看看能不能修好波形。","high":"波峰碰到了上限。請調低靜態電壓。","low":"波谷碰到了下限。請調高靜態電壓。","success":"波形恢復完整了！","why":"你調好了 Q1 的偏壓。現在輸出電壓可以上下變動，不會碰到電路的上下限。"}</script>
+</body></html>

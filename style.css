@@ -73,3 +73,15 @@ footer{padding-top:33px;padding-bottom:35px;border-top:1px solid var(--line)}.fo
   background: #102922;
 }
 .mission-trailer figcaption { margin-top: .9rem; }
+
+/* The same language menu remains available at narrow widths without JavaScript. */
+.home-language{position:relative;font-size:13px;line-height:1.35}
+.home-language summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;padding:10px 4px;white-space:nowrap}
+.home-language summary::-webkit-details-marker{display:none}
+.home-language summary span{color:var(--mint)}
+.home-language>div{position:absolute;right:0;top:100%;width:max-content;min-width:170px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:0 12px 30px #0005}
+.home-language a{display:block;padding:9px 13px;border-radius:6px}
+.home-language a:hover,.home-language a[aria-current]{background:#294239;color:var(--paper)}
+@media(max-width:440px){.home-language{font-size:12px}.home-language summary{white-space:normal;line-height:1.2}}
+html:is(:lang(ja),:lang(zh-Hant)) :is(.hero h1,h2,h3){line-height:1.2;letter-spacing:-.02em}
+.footer-bottom .home-language>div{display:block;top:auto;bottom:100%;z-index:2}
