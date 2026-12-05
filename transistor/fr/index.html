@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091c1b">
   <title>Pourquoi ce signal est-il aplati ? · Circuit Detective</title>
-  <meta name="description" content="Le transistor Q1 amplifie le signal. À l’entrée, la courbe est ronde. À la sortie, le sommet est coupé. À vous de retrouver l’onde entière.">
+  <meta name="description" content="Un ampli revient de réparation. La sinusoïde entre intacte, mais ressort avec le sommet coupé. Une mauvaise résistance a été montée. Retrouvez-la, puis testez l’ampli au niveau d’origine.">
   <link rel="canonical" href="https://xerxex52.github.io/Circuit-Detective/transistor/fr/">
   <link rel="alternate" hreflang="fr" href="https://xerxex52.github.io/Circuit-Detective/transistor/fr/">
   <link rel="alternate" hreflang="en" href="https://xerxex52.github.io/Circuit-Detective/transistor/en/">
@@ -14,10 +14,10 @@
   <link rel="alternate" hreflang="ja" href="https://xerxex52.github.io/Circuit-Detective/transistor/ja/">
   <link rel="alternate" hreflang="zh-Hant" href="https://xerxex52.github.io/Circuit-Detective/transistor/zh-Hant/">
   <meta property="og:title" content="Pourquoi ce signal est-il aplati ? · Circuit Detective">
-  <meta property="og:description" content="Le transistor Q1 amplifie le signal. À l’entrée, la courbe est ronde. À la sortie, le sommet est coupé. À vous de retrouver l’onde entière.">
+  <meta property="og:description" content="Un ampli revient de réparation. La sinusoïde entre intacte, mais ressort avec le sommet coupé. Une mauvaise résistance a été montée. Retrouvez-la, puis testez l’ampli au niveau d’origine.">
   <meta property="og:image" content="https://xerxex52.github.io/Circuit-Detective/assets/transistor-q1.webp">
   <link rel="icon" href="../../assets/icon.webp"><link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../challenge.css"><script defer src="../challenge.js"></script>
+  <link rel="stylesheet" href="../challenge.css?v=repair2"><script defer src="../challenge.js?v=repair2"></script>
 </head>
 <body class="challenge">
 <header><div class="challenge-bar">
@@ -33,39 +33,52 @@
 <main class="bench">
   <div class="case-file">
     <h1>Pourquoi ce signal est-il aplati ?</h1>
-    <p class="brief">Le transistor Q1 amplifie le signal. À l’entrée, la courbe est ronde. À la sortie, le sommet est coupé. À vous de retrouver l’onde entière.</p>
-    <figure class="board"><img src="../../assets/transistor-q1.webp" width="900" height="725" alt="Une pointe de touche près du collecteur du transistor Q1 sur la carte du jeu."></figure>
+    <p class="brief">Un ampli revient de réparation. La sinusoïde entre intacte, mais ressort avec le sommet coupé. Une mauvaise résistance a été montée. Retrouvez-la, puis testez l’ampli au niveau d’origine.</p>
+    <figure class="board"><svg viewBox="220 218 456 205" role="img" aria-label="Une pointe de touche près du collecteur du transistor Q1 sur la carte du jeu."><image href="../../assets/transistor-q1.webp" width="900" height="725"/></svg></figure>
+    <details class="diagram"><summary>Voir le schéma de référence</summary>
+      <figure><div class="branch" dir="ltr"><b>+9 V</b><i></i><span>R<sub>C</sub> · 4,7 kΩ</span><i></i><b>● C · Q1</b></div>
+      <div class="branch" dir="ltr" aria-label="Branche émetteur"><b>Q1 · E</b><i></i><span>R<sub>E</sub> · 470 Ω</span><i></i><b>GND</b></div>
+      <figcaption>Branche du collecteur de Q1. Au repos, le courant est d’environ 1 mA. La contre-réaction fixe le gain en alternatif.</figcaption></figure>
+    </details>
   </div>
   <section class="instrument" aria-labelledby="instrument-label">
-    <div class="face"><h2 id="instrument-label">Oscilloscope</h2><span class="time-scale" id="scale" aria-hidden="true">×1</span></div>
+    <div class="face"><h2 id="instrument-label">Oscilloscope</h2><button type="button" class="scale" id="zoom" aria-pressed="false" aria-label="Agrandir la courbe">×1</button></div>
     <figure class="display">
       <svg viewBox="0 0 640 286" role="img" aria-labelledby="trace-title trace-state">
-        <title id="trace-title">Oscilloscope · Entrée / Sortie</title><desc id="trace-state">Le transistor Q1 amplifie le signal. À l’entrée, la courbe est ronde. À la sortie, le sommet est coupé. À vous de retrouver l’onde entière.</desc>
+        <title id="trace-title">Oscilloscope · Entrée / Sortie</title><desc id="trace-state">Un ampli revient de réparation. La sinusoïde entre intacte, mais ressort avec le sommet coupé. Une mauvaise résistance a été montée. Retrouvez-la, puis testez l’ampli au niveau d’origine.</desc>
         <defs><pattern id="grid" width="32" height="22" patternUnits="userSpaceOnUse"><path d="M32 0H0V22" fill="none" stroke="#304842" stroke-width="1"/></pattern></defs>
         <rect width="640" height="286" fill="url(#grid)"/>
         <path class="baseline" d="M0 75H640M0 210H640"/>
-        <path class="trace input" id="input-trace"/><path class="trace output" id="output-trace"/>
+        <path class="reference" id="before-trace" hidden/><path class="trace input" id="input-trace"/><path class="trace output" id="output-trace"/>
+        <text class="axis" x="635" y="169">9 V</text><text class="axis" x="635" y="269">0 V</text>
         <text class="channel input" x="14" y="24">CH1 · Entrée</text>
         <text class="channel output" x="14" y="151">CH2 · Sortie</text>
       </svg>
     </figure>
+    <div id="comparison" tabindex="-1" hidden><p id="verdict"></p><div id="complete" hidden><a class="store-link" href="https://apps.apple.com/app/circuit-detective/id6813993713?pt=128969642&amp;ct=web_q1_fr&amp;mt=8">Continuer sur iPhone ou iPad <span aria-hidden="true">↗</span></a></div></div>
     <noscript><p class="controls">Activez JavaScript pour manipuler l’oscilloscope.</p></noscript>
     <div class="controls" id="controls" hidden>
-      <div id="diagnose"><h3>Que voulez-vous essayer ?</h3>
-        <div class="actions"><button id="zoom" type="button" aria-pressed="false" data-restore="Revenir à l’échelle initiale">Agrandir la courbe</button>
-        <button id="adjust" class="adjust" type="button">Régler le transistor</button></div>
-        <p id="zoom-tip" class="tip" role="status"></p>
+      <fieldset><legend>Générateur de signal</legend><div class="actions" id="levels">
+        <button type="button" id="mute">Couper le signal</button><button type="button" id="weak">Signal faible</button><button type="button" id="test">Niveau d’origine</button>
+      </div></fieldset>
+      <fieldset><legend>Établi</legend><div class="actions">
+        <button type="button" id="power">Couper l’alimentation</button></div>
+        <div class="pcb">
+          <button type="button" id="inspect" aria-controls="drawer"><span class="part" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Examiner la résistance Rᴄ</button>
+          <button type="button" id="inspect-emitter" aria-controls="drawer"><span class="part" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Examiner la résistance Rᴇ</button>
+          <button type="button" id="probe"><span class="pad" aria-hidden="true">C</span>Mesurer le collecteur</button>
+      </div><output id="meter" aria-live="polite"></output></fieldset>
+      <div id="drawer" hidden>
+        <p id="bands"></p><label for="spare">Résistance de remplacement</label>
+        <div class="actions"><select id="spare"><option value="0.47">470 Ω</option><option value="1">1 kΩ</option><option value="2.2">2,2 kΩ</option><option value="4.7">4,7 kΩ</option><option value="8.2">8,2 kΩ</option></select><button type="button" id="fit">Monter cette résistance</button></div>
       </div>
-      <div id="tune" hidden>
-        <div class="dial-label"><label for="bias">Tension de repos du collecteur</label><output id="volts" for="bias" aria-live="off"></output></div>
-        <input id="bias" type="range" min="1" max="8" value="8" step="0.1" aria-describedby="guide">
-        <p id="guide">Déplacez le curseur pour que les deux crêtes de sortie redeviennent rondes.</p>
-      </div>
-      <div id="feedback" aria-live="polite" aria-atomic="true"></div>
-      <div id="complete" hidden><a class="store-link" href="https://apps.apple.com/app/circuit-detective/id6813993713?pt=128969642&amp;ct=web_q1_fr&amp;mt=8">Continuer sur iPhone ou iPad <span aria-hidden="true">↗</span></a></div>
-      <button id="restart" class="restart" type="button" hidden>↻ &nbsp;Recommencer</button>
+      <div class="actions verification"><button type="button" id="verify">Comparer avant et après</button></div>
+      <p id="feedback" role="status"></p>
+      <details class="help"><summary>Un indice ?</summary><p id="hint"></p></details>
+
+      <button id="restart" class="restart" type="button">↻ &nbsp;Recommencer</button>
     </div>
   </section>
 </main>
-<script type="application/json" id="messages">{"zoomHint":"Regardez le sommet plat. Agrandir la trace aide à voir le défaut. Pour le corriger, essayez de régler le transistor.","high":"Le sommet touche la limite haute. Diminuez la tension de repos.","low":"Le creux touche la limite basse. Augmentez la tension de repos.","success":"Le signal est réparé !","why":"Vous avez réglé la polarisation de Q1. La tension de sortie peut maintenant monter et descendre sans atteindre les limites du circuit."}</script>
+<script type="application/json" id="messages">{"name":"Français","language":"Langue","home":"Accueil","scope":"Oscilloscope","title":"Pourquoi ce signal est-il aplati ?","alt":"Une pointe de touche près du collecteur du transistor Q1 sur la carte du jeu.","input":"Entrée","output":"Sortie","zoom":"Agrandir la courbe","store":"Continuer sur iPhone ou iPad","reset":"Recommencer","js":"Activez JavaScript pour manipuler l’oscilloscope.","intro":"Un ampli revient de réparation. La sinusoïde entre intacte, mais ressort avec le sommet coupé. Une mauvaise résistance a été montée. Retrouvez-la, puis testez l’ampli au niveau d’origine.","diagram":"Voir le schéma de référence","spec":"Branche du collecteur de Q1. Au repos, le courant est d’environ 1 mA. La contre-réaction fixe le gain en alternatif.","generator":"Générateur de signal","mute":"Couper le signal","weak":"Signal faible","test":"Niveau d’origine","bench":"Établi","turnOff":"Couper l’alimentation","turnOn":"Rallumer l’ampli","probe":"Mesurer le collecteur","inspect":"Examiner la résistance Rᴄ","spares":"Résistance de remplacement","fit":"Monter cette résistance","verify":"Comparer avant et après","hint":"Un indice ?","off":"L’ampli est hors tension. Vous pouvez changer la résistance.","quiet":"Entrée coupée. La sortie est une ligne horizontale à la tension de repos du collecteur.","high":"Le sommet bute sur les 9 V de l’alimentation. Combien reste-t-il entre la tension de repos et ce plafond ?","low":"Le creux est coupé. Avec cette résistance, la tension du collecteur descend trop près de celle de l’émetteur.","mask":"À faible niveau, le signal passe. Remettez le niveau d’origine pour savoir si la panne est toujours là.","clean":"Les deux crêtes sont arrondies. Comparez avec la trace d’origine pour vérifier la réparation.","measureHint":"Laissez l’ampli allumé, coupez le signal d’entrée et mesurez le collecteur par rapport à la masse.","repairHint":"Comparez Rᴄ au schéma. Marron–noir–rouge vaut 1 kΩ. Jaune–violet–rouge vaut 4,7 kΩ. Coupez l’alimentation pour changer la pièce.","checkHint":"Ampli allumé, mesurez d’abord le collecteur sans signal. Remettez le niveau d’origine, puis comparez les traces.","cutFirst":"Coupez l’alimentation de l’ampli avant de remplacer la résistance.","fitted":"Résistance montée. Rallumez l’ampli et vérifiez sa tension de repos.","restore":"Remettez le générateur au niveau d’origine pour comparer dans les mêmes conditions.","success":"Réparation confirmée. Au repos, le collecteur est passé de 8,0 à 4,3 V. Au même niveau d’entrée, le sommet autrefois coupé (pointillés) est maintenant arrondi (trait plein).","colors":{"brown":"marron","black":"noir","red":"rouge","gold":"or","yellow":"jaune","violet":"violet","grey":"gris"},"inspectEmitter":"Examiner la résistance Rᴇ","emitterBranch":"Branche émetteur","recheck":"La forme seule ne suffit pas. Comparez les deux résistances au schéma et vérifiez la tension de repos."}</script>
 </body></html>

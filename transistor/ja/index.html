@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091c1b">
   <title>なぜ波の山が平らになる？ · Circuit Detective</title>
-  <meta name="description" content="トランジスタQ1で信号を増幅しています。入力の波は滑らかなのに、出力の波は山の先が切れています。滑らかな波に戻してみましょう。">
+  <meta name="description" content="修理から戻ってきたアンプに正弦波を入れると、出力波形の山が欠けています。取り付けた抵抗の値が違うようです。部品を特定して交換し、元の入力レベルで確かめましょう。">
   <link rel="canonical" href="https://xerxex52.github.io/Circuit-Detective/transistor/ja/">
   <link rel="alternate" hreflang="fr" href="https://xerxex52.github.io/Circuit-Detective/transistor/fr/">
   <link rel="alternate" hreflang="en" href="https://xerxex52.github.io/Circuit-Detective/transistor/en/">
@@ -14,10 +14,10 @@
   <link rel="alternate" hreflang="ja" href="https://xerxex52.github.io/Circuit-Detective/transistor/ja/">
   <link rel="alternate" hreflang="zh-Hant" href="https://xerxex52.github.io/Circuit-Detective/transistor/zh-Hant/">
   <meta property="og:title" content="なぜ波の山が平らになる？ · Circuit Detective">
-  <meta property="og:description" content="トランジスタQ1で信号を増幅しています。入力の波は滑らかなのに、出力の波は山の先が切れています。滑らかな波に戻してみましょう。">
+  <meta property="og:description" content="修理から戻ってきたアンプに正弦波を入れると、出力波形の山が欠けています。取り付けた抵抗の値が違うようです。部品を特定して交換し、元の入力レベルで確かめましょう。">
   <meta property="og:image" content="https://xerxex52.github.io/Circuit-Detective/assets/transistor-q1.webp">
   <link rel="icon" href="../../assets/icon.webp"><link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../challenge.css"><script defer src="../challenge.js"></script>
+  <link rel="stylesheet" href="../challenge.css?v=repair2"><script defer src="../challenge.js?v=repair2"></script>
 </head>
 <body class="challenge">
 <header><div class="challenge-bar">
@@ -33,39 +33,52 @@
 <main class="bench">
   <div class="case-file">
     <h1>なぜ波の山が平らになる？</h1>
-    <p class="brief">トランジスタQ1で信号を増幅しています。入力の波は滑らかなのに、出力の波は山の先が切れています。滑らかな波に戻してみましょう。</p>
-    <figure class="board"><img src="../../assets/transistor-q1.webp" width="900" height="725" alt="ゲームの基板上で、トランジスタQ1のコレクタにプローブを当てている様子。"></figure>
+    <p class="brief">修理から戻ってきたアンプに正弦波を入れると、出力波形の山が欠けています。取り付けた抵抗の値が違うようです。部品を特定して交換し、元の入力レベルで確かめましょう。</p>
+    <figure class="board"><svg viewBox="220 218 456 205" role="img" aria-label="ゲームの基板上で、トランジスタQ1のコレクタにプローブを当てている様子。"><image href="../../assets/transistor-q1.webp" width="900" height="725"/></svg></figure>
+    <details class="diagram"><summary>設計時の回路図を見る</summary>
+      <figure><div class="branch" dir="ltr"><b>+9 V</b><i></i><span>R<sub>C</sub> · 4.7 kΩ</span><i></i><b>● C · Q1</b></div>
+      <div class="branch" dir="ltr" aria-label="エミッタ回路"><b>Q1 · E</b><i></i><span>R<sub>E</sub> · 470 Ω</span><i></i><b>GND</b></div>
+      <figcaption>Q1のコレクタ回路です。無信号時の電流は約1 mAで、交流利得は負帰還で決まります。</figcaption></figure>
+    </details>
   </div>
   <section class="instrument" aria-labelledby="instrument-label">
-    <div class="face"><h2 id="instrument-label">オシロスコープ</h2><span class="time-scale" id="scale" aria-hidden="true">×1</span></div>
+    <div class="face"><h2 id="instrument-label">オシロスコープ</h2><button type="button" class="scale" id="zoom" aria-pressed="false" aria-label="波形を拡大する">×1</button></div>
     <figure class="display">
       <svg viewBox="0 0 640 286" role="img" aria-labelledby="trace-title trace-state">
-        <title id="trace-title">オシロスコープ · 入力 / 出力</title><desc id="trace-state">トランジスタQ1で信号を増幅しています。入力の波は滑らかなのに、出力の波は山の先が切れています。滑らかな波に戻してみましょう。</desc>
+        <title id="trace-title">オシロスコープ · 入力 / 出力</title><desc id="trace-state">修理から戻ってきたアンプに正弦波を入れると、出力波形の山が欠けています。取り付けた抵抗の値が違うようです。部品を特定して交換し、元の入力レベルで確かめましょう。</desc>
         <defs><pattern id="grid" width="32" height="22" patternUnits="userSpaceOnUse"><path d="M32 0H0V22" fill="none" stroke="#304842" stroke-width="1"/></pattern></defs>
         <rect width="640" height="286" fill="url(#grid)"/>
         <path class="baseline" d="M0 75H640M0 210H640"/>
-        <path class="trace input" id="input-trace"/><path class="trace output" id="output-trace"/>
+        <path class="reference" id="before-trace" hidden/><path class="trace input" id="input-trace"/><path class="trace output" id="output-trace"/>
+        <text class="axis" x="635" y="169">9 V</text><text class="axis" x="635" y="269">0 V</text>
         <text class="channel input" x="14" y="24">CH1 · 入力</text>
         <text class="channel output" x="14" y="151">CH2 · 出力</text>
       </svg>
     </figure>
+    <div id="comparison" tabindex="-1" hidden><p id="verdict"></p><div id="complete" hidden><a class="store-link" href="https://apps.apple.com/app/circuit-detective/id6813993713?pt=128969642&amp;ct=web_q1_ja&amp;mt=8">iPhone・iPadで続きを遊ぶ <span aria-hidden="true">↗</span></a></div></div>
     <noscript><p class="controls">オシロスコープを操作するにはJavaScriptを有効にしてください。</p></noscript>
     <div class="controls" id="controls" hidden>
-      <div id="diagnose"><h3>どちらを試しますか？</h3>
-        <div class="actions"><button id="zoom" type="button" aria-pressed="false" data-restore="元の表示倍率に戻す">波形を拡大する</button>
-        <button id="adjust" class="adjust" type="button">トランジスタを調整する</button></div>
-        <p id="zoom-tip" class="tip" role="status"></p>
+      <fieldset><legend>信号発生器</legend><div class="actions" id="levels">
+        <button type="button" id="mute">入力信号を切る</button><button type="button" id="weak">弱い信号</button><button type="button" id="test">元のレベル</button>
+      </div></fieldset>
+      <fieldset><legend>作業台</legend><div class="actions">
+        <button type="button" id="power">電源を切る</button></div>
+        <div class="pcb">
+          <button type="button" id="inspect" aria-controls="drawer"><span class="part" aria-hidden="true"><i></i><i></i><i></i><i></i></span>抵抗 Rᴄ を調べる</button>
+          <button type="button" id="inspect-emitter" aria-controls="drawer"><span class="part" aria-hidden="true"><i></i><i></i><i></i><i></i></span>抵抗 Rᴇ を調べる</button>
+          <button type="button" id="probe"><span class="pad" aria-hidden="true">C</span>コレクタ電圧を測る</button>
+      </div><output id="meter" aria-live="polite"></output></fieldset>
+      <div id="drawer" hidden>
+        <p id="bands"></p><label for="spare">交換用の抵抗</label>
+        <div class="actions"><select id="spare"><option value="0.47">470 Ω</option><option value="1">1 kΩ</option><option value="2.2">2.2 kΩ</option><option value="4.7">4.7 kΩ</option><option value="8.2">8.2 kΩ</option></select><button type="button" id="fit">この抵抗を取り付ける</button></div>
       </div>
-      <div id="tune" hidden>
-        <div class="dial-label"><label for="bias">無信号時のコレクタ電圧</label><output id="volts" for="bias" aria-live="off"></output></div>
-        <input id="bias" type="range" min="1" max="8" value="8" step="0.1" aria-describedby="guide">
-        <p id="guide">出力波形の山と谷がどちらも丸くなるように、スライダーを動かしてください。</p>
-      </div>
-      <div id="feedback" aria-live="polite" aria-atomic="true"></div>
-      <div id="complete" hidden><a class="store-link" href="https://apps.apple.com/app/circuit-detective/id6813993713?pt=128969642&amp;ct=web_q1_ja&amp;mt=8">iPhone・iPadで続きを遊ぶ <span aria-hidden="true">↗</span></a></div>
-      <button id="restart" class="restart" type="button" hidden>↻ &nbsp;もう一度試す</button>
+      <div class="actions verification"><button type="button" id="verify">修理前後を比較する</button></div>
+      <p id="feedback" role="status"></p>
+      <details class="help"><summary>ヒントを見る</summary><p id="hint"></p></details>
+
+      <button id="restart" class="restart" type="button">↻ &nbsp;もう一度試す</button>
     </div>
   </section>
 </main>
-<script type="application/json" id="messages">{"zoomHint":"山の先が平らですね。拡大すると波形のひずみがよく見えます。次はトランジスタを調整してみましょう。","high":"波の山が上限に当たっています。電圧を下げてみましょう。","low":"波の谷が下限に当たっています。電圧を上げてみましょう。","success":"滑らかな波に戻りました！","why":"Q1のバイアスを調整できました。出力電圧が上下に振れても回路の限界に達しないので、波形が途切れません。"}</script>
+<script type="application/json" id="messages">{"name":"日本語","language":"言語","home":"ホーム","scope":"オシロスコープ","title":"なぜ波の山が平らになる？","alt":"ゲームの基板上で、トランジスタQ1のコレクタにプローブを当てている様子。","input":"入力","output":"出力","zoom":"波形を拡大する","store":"iPhone・iPadで続きを遊ぶ","reset":"もう一度試す","js":"オシロスコープを操作するにはJavaScriptを有効にしてください。","intro":"修理から戻ってきたアンプに正弦波を入れると、出力波形の山が欠けています。取り付けた抵抗の値が違うようです。部品を特定して交換し、元の入力レベルで確かめましょう。","diagram":"設計時の回路図を見る","spec":"Q1のコレクタ回路です。無信号時の電流は約1 mAで、交流利得は負帰還で決まります。","generator":"信号発生器","mute":"入力信号を切る","weak":"弱い信号","test":"元のレベル","bench":"作業台","turnOff":"電源を切る","turnOn":"電源を入れる","probe":"コレクタ電圧を測る","inspect":"抵抗 Rᴄ を調べる","spares":"交換用の抵抗","fit":"この抵抗を取り付ける","verify":"修理前後を比較する","hint":"ヒントを見る","off":"アンプの電源が切れています。抵抗を交換できます。","quiet":"入力信号を切りました。出力の水平線は無信号時のコレクタ電圧を表します。","high":"波の山が電源電圧の9 Vに達しています。無信号時の電圧から上にあと何V振れるでしょうか。","low":"波の谷が欠けています。この抵抗では、コレクタ電圧がエミッタ電圧に近づきすぎます。","mask":"弱い信号なら波形はきれいです。元のレベルに戻し、不具合が残っているか確認しましょう。","clean":"山も谷も丸くなりました。修理前の波形と比べてみましょう。","measureHint":"アンプの電源は入れたまま入力信号を切り、GNDを基準にコレクタ電圧を測りましょう。","repairHint":"Rᴄを回路図と比べましょう。茶・黒・赤は1 kΩ、黄・紫・赤は4.7 kΩです。交換前に電源を切ります。","checkHint":"電源を入れて、入力信号を切った状態でコレクタ電圧を測りましょう。元の入力レベルに戻して波形を比較します。","cutFirst":"抵抗を交換する前にアンプの電源を切りましょう。","fitted":"抵抗を取り付けました。電源を入れて無信号時の電圧を確認しましょう。","restore":"同じ条件で比較するため、入力を元のレベルに戻しましょう。","success":"修理完了。無信号時のコレクタ電圧が8.0 Vから4.3 Vに下がりました。同じ入力でも、修理前（破線）に欠けていた山が修理後（実線）は丸くなっています。","colors":{"brown":"茶","black":"黒","red":"赤","gold":"金","yellow":"黄","violet":"紫","grey":"灰"},"inspectEmitter":"抵抗 Rᴇ を調べる","emitterBranch":"エミッタ回路","recheck":"波形だけでは確認できません。両方の抵抗を回路図と比べ、無信号時の電圧を確かめましょう。"}</script>
 </body></html>
