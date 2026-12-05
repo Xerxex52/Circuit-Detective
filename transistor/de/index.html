@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091c1b">
-  <title>Warum ist die Kurve oben flach? · Circuit Detective</title>
-  <meta name="description" content="Ein Verstärker kommt aus der Werkstatt. Am Eingang liegt ein sauberer Sinus an, doch am Ausgang sind die Spitzen abgeschnitten. Finde den falsch bestückten Widerstand und prüfe den Verstärker mit dem ursprünglichen Eingangspegel.">
+  <title>Der Verstärker verzerrt den Ton · Circuit Detective</title>
+  <meta name="description" content="Die grüne Eingangskurve ist rund. Bei der gelben Ausgangskurve fehlt die Spitze. Tippe auf Punkt C auf der Platine und miss die Ruhespannung.">
   <link rel="canonical" href="https://xerxex52.github.io/Circuit-Detective/transistor/de/">
   <link rel="alternate" hreflang="fr" href="https://xerxex52.github.io/Circuit-Detective/transistor/fr/">
   <link rel="alternate" hreflang="en" href="https://xerxex52.github.io/Circuit-Detective/transistor/en/">
@@ -13,11 +13,11 @@
   <link rel="alternate" hreflang="pt-PT" href="https://xerxex52.github.io/Circuit-Detective/transistor/pt-PT/">
   <link rel="alternate" hreflang="ja" href="https://xerxex52.github.io/Circuit-Detective/transistor/ja/">
   <link rel="alternate" hreflang="zh-Hant" href="https://xerxex52.github.io/Circuit-Detective/transistor/zh-Hant/">
-  <meta property="og:title" content="Warum ist die Kurve oben flach? · Circuit Detective">
-  <meta property="og:description" content="Ein Verstärker kommt aus der Werkstatt. Am Eingang liegt ein sauberer Sinus an, doch am Ausgang sind die Spitzen abgeschnitten. Finde den falsch bestückten Widerstand und prüfe den Verstärker mit dem ursprünglichen Eingangspegel.">
+  <meta property="og:title" content="Der Verstärker verzerrt den Ton · Circuit Detective">
+  <meta property="og:description" content="Die grüne Eingangskurve ist rund. Bei der gelben Ausgangskurve fehlt die Spitze. Tippe auf Punkt C auf der Platine und miss die Ruhespannung.">
   <meta property="og:image" content="https://xerxex52.github.io/Circuit-Detective/assets/transistor-q1.webp">
   <link rel="icon" href="../../assets/icon.webp"><link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../challenge.css?v=guided3"><script defer src="../challenge.js?v=guided3"></script>
+  <link rel="stylesheet" href="../challenge.css?v=bench4"><script defer src="../challenge.js?v=bench4"></script>
 </head>
 <body class="challenge">
 <header><div class="challenge-bar">
@@ -32,9 +32,20 @@
 </div></header>
 <main class="bench">
   <div class="case-file">
-    <h1>Warum ist die Kurve oben flach?</h1>
-    <p class="brief">Ein Verstärker kommt aus der Werkstatt. Am Eingang liegt ein sauberer Sinus an, doch am Ausgang sind die Spitzen abgeschnitten. Finde den falsch bestückten Widerstand und prüfe den Verstärker mit dem ursprünglichen Eingangspegel.</p>
-    <figure class="board"><svg viewBox="220 218 456 205" role="img" aria-label="Eine Messspitze am Kollektor von Transistor Q1 auf der Platine im Spiel."><image href="../../assets/transistor-q1.webp" width="900" height="725"/></svg></figure>
+    <h1>Der Verstärker verzerrt den Ton</h1>
+    <p class="brief" id="brief">Die grüne Eingangskurve ist rund. Bei der gelben Ausgangskurve fehlt die Spitze. Tippe auf Punkt C auf der Platine und miss die Ruhespannung.</p>
+    <div class="board">
+      <svg viewBox="220 218 456 205" role="img" aria-label="Eine Messspitze am Kollektor von Transistor Q1 auf der Platine im Spiel."><image href="../../assets/transistor-q1.webp" width="900" height="725"/></svg>
+      <button type="button" id="board-probe" aria-label="Kollektorspannung messen"><span>C</span> Messen</button>
+      <div class="readout"><small>Ruhespannung</small><output id="reading" aria-live="polite">— V</output></div>
+    </div>
+    <div id="repair" hidden>
+      <div class="spec-pair"><div><small>Auf der Platine</small><strong id="mounted"></strong></div><div><small>Im Schaltplan</small><strong id="nominal"></strong></div></div>
+      <p class="decision" id="decision" role="status"></p>
+      <div id="parts" class="parts"><button type="button" class="spare-key" data-install="2.2"><span class="part" data-bands="2.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>2,2 kΩ</b><small>Einbauen</small></button><button type="button" class="spare-key" data-install="4.7"><span class="part" data-bands="4.7" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>4,7 kΩ</b><small>Einbauen</small></button><button type="button" class="spare-key" data-install="8.2"><span class="part" data-bands="8.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>8,2 kΩ</b><small>Einbauen</small></button><button type="button" class="spare-key" data-install="0.47"><span class="part" data-bands="0.47" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>470 Ω</b><small>Einbauen</small></button></div>
+      <small id="auto">Die Werkbank schaltet zum Wechseln die Versorgung aus, schaltet sie danach wieder ein und misst erneut.</small>
+      <button type="button" id="signal-test" class="test-key" hidden>Signal prüfen →</button>
+    </div>
     <details class="diagram"><summary>Schaltplan ansehen</summary>
       <figure><div class="branch" dir="ltr"><b>+9 V</b><i></i><span>R<sub>C</sub> · 4,7 kΩ</span><i></i><b>● C · Q1</b></div>
       <div class="branch" dir="ltr" aria-label="Emitterzweig"><b>Q1 · E</b><i></i><span>R<sub>E</sub> · 470 Ω</span><i></i><b>GND</b></div>
@@ -42,18 +53,10 @@
     </details>
   </div>
   <section class="instrument" aria-labelledby="instrument-label">
-    <section class="coach" id="coach" aria-labelledby="coach-title" hidden>
-      <h2 id="coach-title">Dein nächster Schritt</h2>
-      <div aria-live="polite" aria-atomic="true"><p id="instruction"></p></div>
-      <div class="actions">
-        <select id="guide-spare" aria-label="Ersatzwiderstand" hidden><option value="">Ersatzwiderstand</option><option value="0.47">470 Ω</option><option value="1">1 kΩ</option><option value="2.2">2,2 kΩ</option><option value="4.7">4,7 kΩ</option><option value="8.2">8,2 kΩ</option></select>
-        <button type="button" id="guide-action">Signal ausschalten</button>
-      </div>
-    </section>
     <div class="face"><h2 id="instrument-label">Oszilloskop</h2><button type="button" class="scale" id="zoom" aria-pressed="false" aria-label="Kurve vergrößern">×1</button></div>
     <figure class="display">
       <svg viewBox="0 0 640 286" role="img" aria-labelledby="trace-title trace-state">
-        <title id="trace-title">Oszilloskop · Eingang / Ausgang</title><desc id="trace-state">Ein Verstärker kommt aus der Werkstatt. Am Eingang liegt ein sauberer Sinus an, doch am Ausgang sind die Spitzen abgeschnitten. Finde den falsch bestückten Widerstand und prüfe den Verstärker mit dem ursprünglichen Eingangspegel.</desc>
+        <title id="trace-title">Oszilloskop · Eingang / Ausgang</title><desc id="trace-state">Die grüne Eingangskurve ist rund. Bei der gelben Ausgangskurve fehlt die Spitze. Tippe auf Punkt C auf der Platine und miss die Ruhespannung.</desc>
         <defs><pattern id="grid" width="32" height="22" patternUnits="userSpaceOnUse"><path d="M32 0H0V22" fill="none" stroke="#304842" stroke-width="1"/></pattern></defs>
         <rect width="640" height="286" fill="url(#grid)"/>
         <path class="baseline" d="M0 75H640M0 210H640"/>
@@ -63,9 +66,10 @@
         <text class="channel output" x="14" y="151">CH2 · Ausgang</text>
       </svg>
     </figure>
-    <div id="comparison" tabindex="-1" hidden><p id="verdict"></p><div id="complete" hidden><a class="store-link" href="https://apps.apple.com/app/circuit-detective/id6813993713?pt=128969642&amp;ct=web_q1_de&amp;mt=8">Auf dem iPhone oder iPad weiterspielen <span aria-hidden="true">↗</span></a></div></div>
+    <div class="listen" id="listen" hidden><button type="button" id="hear-before">Vorher anhören</button><button type="button" id="hear-current">Verstärker anhören</button></div>
+    <div id="comparison" tabindex="-1" hidden><p id="verdict"></p><div id="complete" hidden><strong>Verstärker repariert</strong><p>Eine LED leuchtet weiter, ein Kondensator verliert Ladung … Auf der Werkbank warten weitere Schaltungen.</p><a class="store-link" href="https://apps.apple.com/app/circuit-detective/id6813993713?pt=128969642&amp;ct=web_q1_de&amp;mt=8">Auf dem iPhone oder iPad weiterspielen <span aria-hidden="true">↗</span></a><a class="film-link" href="../../de/index.html#film">Spiel im Video ansehen →</a></div></div>
     <noscript><p class="controls">Aktiviere JavaScript, um das Oszilloskop zu bedienen.</p></noscript>
-    <div class="controls" id="controls" hidden>
+    <details class="manual"><summary>Manuelle Steuerung</summary><div class="controls" id="controls" hidden>
       <fieldset><legend>Signalgenerator</legend><div class="actions" id="levels">
         <button type="button" id="mute">Signal ausschalten</button><button type="button" id="weak">Schwaches Signal</button><button type="button" id="test">Ursprünglicher Pegel</button>
       </div></fieldset>
@@ -77,16 +81,15 @@
           <button type="button" id="probe"><span class="pad" aria-hidden="true">C</span>Kollektorspannung messen</button>
       </div><output id="meter" aria-live="polite"></output></fieldset>
       <div id="drawer" hidden>
-        <p id="bands"></p><label for="spare">Ersatzwiderstand</label>
-        <div class="actions"><select id="spare"><option value="0.47">470 Ω</option><option value="1">1 kΩ</option><option value="2.2">2,2 kΩ</option><option value="4.7">4,7 kΩ</option><option value="8.2">8,2 kΩ</option></select><button type="button" id="fit">Widerstand einsetzen</button></div>
+        <p id="bands"></p><p id="fit-note"></p><div class="parts"><button type="button" class="spare-key" data-manual="0.47"><span class="part" data-bands="0.47" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>470 Ω</b><small>Einbauen</small></button><button type="button" class="spare-key" data-manual="1"><span class="part" data-bands="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>1 kΩ</b><small>Einbauen</small></button><button type="button" class="spare-key" data-manual="2.2"><span class="part" data-bands="2.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>2,2 kΩ</b><small>Einbauen</small></button><button type="button" class="spare-key" data-manual="4.7"><span class="part" data-bands="4.7" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>4,7 kΩ</b><small>Einbauen</small></button><button type="button" class="spare-key" data-manual="8.2"><span class="part" data-bands="8.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>8,2 kΩ</b><small>Einbauen</small></button></div>
       </div>
       <div class="actions verification"><button type="button" id="verify">Vorher und nachher vergleichen</button></div>
       <p id="feedback" role="status"></p>
       <details class="help"><summary>Tipp anzeigen</summary><p id="hint"></p></details>
 
-      <button id="restart" class="restart" type="button">↻ &nbsp;Neu starten</button>
-    </div>
+    </div></details>
+    <button id="restart" class="restart" type="button" hidden>↻ &nbsp;Neu starten</button>
   </section>
 </main>
-<script type="application/json" id="messages">{"name":"Deutsch","language":"Sprache","home":"Startseite","scope":"Oszilloskop","title":"Warum ist die Kurve oben flach?","alt":"Eine Messspitze am Kollektor von Transistor Q1 auf der Platine im Spiel.","input":"Eingang","output":"Ausgang","zoom":"Kurve vergrößern","store":"Auf dem iPhone oder iPad weiterspielen","reset":"Neu starten","js":"Aktiviere JavaScript, um das Oszilloskop zu bedienen.","intro":"Ein Verstärker kommt aus der Werkstatt. Am Eingang liegt ein sauberer Sinus an, doch am Ausgang sind die Spitzen abgeschnitten. Finde den falsch bestückten Widerstand und prüfe den Verstärker mit dem ursprünglichen Eingangspegel.","diagram":"Schaltplan ansehen","spec":"Kollektorzweig von Q1. Der Ruhestrom beträgt etwa 1 mA. Die Gegenkopplung bestimmt die Wechselspannungsverstärkung.","generator":"Signalgenerator","mute":"Signal ausschalten","weak":"Schwaches Signal","test":"Ursprünglicher Pegel","bench":"Werkbank","turnOff":"Versorgung ausschalten","turnOn":"Versorgung einschalten","probe":"Kollektorspannung messen","inspect":"Widerstand Rᴄ ansehen","spares":"Ersatzwiderstand","fit":"Widerstand einsetzen","verify":"Vorher und nachher vergleichen","hint":"Tipp anzeigen","off":"Der Verstärker ist ausgeschaltet. Du kannst den Widerstand wechseln.","quiet":"Kein Eingangssignal. Die waagerechte Ausgangskurve zeigt die Ruhespannung am Kollektor.","high":"Die Spitzen stoßen an die Versorgungsspannung von 9 V. Wie viel Spielraum bleibt oberhalb der Ruhespannung?","low":"Die Täler sind abgeschnitten. Mit diesem Widerstand sinkt die Kollektorspannung zu nahe an die Emitterspannung.","mask":"Das schwache Signal kommt durch. Stelle den ursprünglichen Pegel wieder ein und prüfe, ob der Fehler noch da ist.","clean":"Beide Halbwellen sind rund. Vergleiche die Kurve mit der ursprünglichen Messung.","measureHint":"Lass den Verstärker eingeschaltet, schalte das Eingangssignal aus und miss die Kollektorspannung gegen Masse.","repairHint":"Vergleiche Rᴄ mit dem Schaltplan. Braun–Schwarz–Rot steht für 1 kΩ, Gelb–Violett–Rot für 4,7 kΩ. Schalte die Versorgung zum Wechseln aus.","checkHint":"Miss bei eingeschaltetem Verstärker die Kollektorspannung ohne Eingangssignal. Stelle den ursprünglichen Pegel wieder ein und vergleiche die Kurven.","cutFirst":"Schalte vor dem Wechseln die Versorgung aus.","fitted":"Widerstand eingesetzt. Schalte den Verstärker ein und prüfe die Ruhespannung.","restore":"Stelle zum Vergleich wieder den ursprünglichen Eingangspegel ein.","success":"Reparatur bestätigt. Die Ruhespannung am Kollektor ist von 8,0 auf 4,3 V gesunken. Bei gleichem Eingangspegel sind die Spitzen der alten Kurve (gestrichelt) abgeschnitten, die der neuen (durchgezogen) sind rund.","colors":{"brown":"Braun","black":"Schwarz","red":"Rot","gold":"Gold","yellow":"Gelb","violet":"Violett","grey":"Grau"},"inspectEmitter":"Widerstand Rᴇ ansehen","emitterBranch":"Emitterzweig","recheck":"Die Kurvenform allein reicht nicht aus. Vergleiche beide Widerstände mit dem Schaltplan und prüfe die Ruhespannung.","guide":{"title":"Dein nächster Schritt","start":"Die gelbe Kurve ist oben flach. Schalte zuerst das Eingangssignal aus, um die Ursache zu finden. Lass den Verstärker eingeschaltet.","weak":"Bei schwachem Signal kann der Fehler verschwinden. Schalte das Signal aus, um die Ruhespannung zu messen.","muteAgain":"Schalte zum Prüfen des neuen Bauteils das Eingangssignal aus. Lass die Versorgung an.","probe":"Beide Kurven sind jetzt waagerecht. Das ist normal. Miss am Punkt C des Transistors, dem Kollektor.","eight":"Du misst 8 V. Die Batterie liefert 9 V, also bleibt nach oben nur 1 V. Öffne den Schaltplan und suche das Bauteil, das du prüfen sollst.","plan":"Öffne den Schaltplan und lies den vorgesehenen Widerstandswert ab.","inspect":"Im Schaltplan steht {goal} für {part}. Sieh dir an, welcher Widerstand eingebaut ist.","cut":"Die Farbringe von {part} ergeben {actual}. Vorgesehen sind {goal}. Schalte vor dem Wechseln die Versorgung aus.","choose":"Der Verstärker ist aus. Wähle im Menü {goal} für {part}.","fit":"Du hast {selected} gewählt. Setze den Widerstand ein, um den Wert zu testen.","powerTest":"Das Bauteil ist eingesetzt. Schalte den Verstärker zum Prüfen wieder ein.","powerMeasure":"Schalte den Verstärker ein, damit du die Spannung messen kannst.","restore":"Du misst {volts}. Das Signal hat jetzt in beide Richtungen Spielraum. Stelle den ursprünglichen Eingangspegel wieder ein.","compare":"Vergleiche die gelbe Kurve mit der ursprünglichen. Ist die Spitze wieder rund?"}}</script>
+<script type="application/json" id="messages">{"name":"Deutsch","language":"Sprache","home":"Startseite","scope":"Oszilloskop","title":"Der Verstärker verzerrt den Ton","alt":"Eine Messspitze am Kollektor von Transistor Q1 auf der Platine im Spiel.","input":"Eingang","output":"Ausgang","zoom":"Kurve vergrößern","store":"Auf dem iPhone oder iPad weiterspielen","reset":"Neu starten","js":"Aktiviere JavaScript, um das Oszilloskop zu bedienen.","intro":"Die grüne Eingangskurve ist rund. Bei der gelben Ausgangskurve fehlt die Spitze. Tippe auf Punkt C auf der Platine und miss die Ruhespannung.","diagram":"Schaltplan ansehen","spec":"Kollektorzweig von Q1. Der Ruhestrom beträgt etwa 1 mA. Die Gegenkopplung bestimmt die Wechselspannungsverstärkung.","generator":"Signalgenerator","mute":"Signal ausschalten","weak":"Schwaches Signal","test":"Ursprünglicher Pegel","bench":"Werkbank","turnOff":"Versorgung ausschalten","turnOn":"Versorgung einschalten","probe":"Kollektorspannung messen","inspect":"Widerstand Rᴄ ansehen","spares":"Ersatzwiderstand","fit":"Widerstand einsetzen","verify":"Vorher und nachher vergleichen","hint":"Tipp anzeigen","off":"Der Verstärker ist ausgeschaltet. Du kannst den Widerstand wechseln.","quiet":"Kein Eingangssignal. Die waagerechte Ausgangskurve zeigt die Ruhespannung am Kollektor.","high":"Die Spitzen stoßen an die Versorgungsspannung von 9 V. Wie viel Spielraum bleibt oberhalb der Ruhespannung?","low":"Die Täler sind abgeschnitten. Mit diesem Widerstand sinkt die Kollektorspannung zu nahe an die Emitterspannung.","mask":"Das schwache Signal kommt durch. Stelle den ursprünglichen Pegel wieder ein und prüfe, ob der Fehler noch da ist.","clean":"Beide Halbwellen sind rund. Vergleiche die Kurve mit der ursprünglichen Messung.","measureHint":"Lass den Verstärker eingeschaltet, schalte das Eingangssignal aus und miss die Kollektorspannung gegen Masse.","repairHint":"Vergleiche Rᴄ mit dem Schaltplan. Braun–Schwarz–Rot steht für 1 kΩ, Gelb–Violett–Rot für 4,7 kΩ. Schalte die Versorgung zum Wechseln aus.","checkHint":"Miss bei eingeschaltetem Verstärker die Kollektorspannung ohne Eingangssignal. Stelle den ursprünglichen Pegel wieder ein und vergleiche die Kurven.","cutFirst":"Schalte vor dem Wechseln die Versorgung aus.","fitted":"Widerstand eingesetzt. Schalte den Verstärker ein und prüfe die Ruhespannung.","restore":"Stelle zum Vergleich wieder den ursprünglichen Eingangspegel ein.","success":"Reparatur bestätigt. Die Ruhespannung am Kollektor ist von 8,0 auf 4,3 V gesunken. Bei gleichem Eingangspegel sind die Spitzen der alten Kurve (gestrichelt) abgeschnitten, die der neuen (durchgezogen) sind rund.","colors":{"brown":"Braun","black":"Schwarz","red":"Rot","gold":"Gold","yellow":"Gelb","violet":"Violett","grey":"Grau"},"inspectEmitter":"Widerstand Rᴇ ansehen","emitterBranch":"Emitterzweig","recheck":"Die Kurvenform allein reicht nicht aus. Vergleiche beide Widerstände mit dem Schaltplan und prüfe die Ruhespannung.","demo":{"title":"Der Verstärker verzerrt den Ton","intro":"Die grüne Eingangskurve ist rund. Bei der gelben Ausgangskurve fehlt die Spitze. Tippe auf Punkt C auf der Platine und miss die Ruhespannung.","probe":"Messen","idle":"Ruhespannung","fitted":"Auf der Platine","plan":"Im Schaltplan","choose":"Die Batterie liefert 9 V. Bei 8 V Ruhespannung bleibt nur 1 V nach oben. Vergleiche den eingebauten Widerstand mit dem Schaltplan und tippe auf den passenden Ersatz.","wrong":"Der Widerstand wurde gewechselt. Die gelbe Kurve wird noch abgeschnitten. Probiere den Wert aus dem Schaltplan.","right":"Der neue Widerstand ist eingebaut. Prüfe die Spitze beim ursprünglichen Eingangspegel.","test":"Signal prüfen","done":"Verstärker repariert","manual":"Manuelle Steuerung","film":"Spiel im Video ansehen","pitch":"Eine LED leuchtet weiter, ein Kondensator verliert Ladung … Auf der Werkbank warten weitere Schaltungen.","install":"Einbauen","auto":"Die Werkbank schaltet zum Wechseln die Versorgung aus, schaltet sie danach wieder ein und misst erneut.","listen":"Verstärker anhören","before":"Vorher anhören","after":"Nachher anhören"}}</script>
 </body></html>

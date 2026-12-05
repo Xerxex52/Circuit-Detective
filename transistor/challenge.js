@@ -10,7 +10,7 @@
     yellow: '#efd436', violet: '#9145aa', grey: '#83898b'};
   const codes = {0.47: ['yellow','violet','brown'], 1: ['brown','black','red'], 2.2: ['red','red','red'],
     4.7: ['yellow','violet','red'], 8.2: ['grey','red','red']};
-  const initial = () => ({on: true, level: 'test', rc: 1, re: 0.47, part: 'rc', seenPlan: false, probed: false, idleChecked: false, zoom: false, compared: false});
+  const initial = () => ({on: true, level: 'test', rc: 1, re: 0.47, part: 'rc', fitted: false, probed: false, idleChecked: false, zoom: false, compared: false});
   let state = initial();
 
   const floor = emitterVoltage + 0.2;
@@ -60,44 +60,41 @@
     if (state.rc !== 4.7 && !state.idleChecked) return copy.measureHint;
     return state.rc === 4.7 ? copy.checkHint : copy.repairHint;
   }
-  // Every suggested action uses the same workbench control as free exploration.
-  function guideStep() {
-    const g = copy.guide;
-    const repaired = state.rc === 4.7 && state.re === 0.47;
-    const part = state.re === 0.47 ? 'rc' : 're';
-    const name = part === 'rc' ? 'Rᴄ' : 'Rᴇ';
-    const goal = part === 'rc' ? 4.7 : 0.47;
-    const resistance = r => r < 1 ? (1000 * r) + ' Ω' : new Intl.NumberFormat(document.documentElement.lang).format(r) + ' kΩ';
-    const describe = msg => msg.replaceAll('{part}', name).replaceAll('{actual}', resistance(state[part]))
-      .replaceAll('{selected}', resistance(Number(el('spare').value))).replaceAll('{goal}', resistance(goal)).replaceAll('{volts}', fmt.format(idle(state.rc)) + ' V');
-    const onTarget = !el('drawer').hidden && state.part === part;
-    if (solved()) return null;
-    if (!state.on && (repaired || !state.seenPlan && !onTarget)) return ['power', repaired ? g.powerTest : g.powerMeasure];
-    if (state.on && !state.idleChecked) {
-      if (state.level !== 'mute') return ['mute', state.level === 'weak' ? g.weak : repaired ? g.muteAgain : g.start];
-      return ['probe', g.probe];
-    }
-    if (repaired) return state.level === 'test' ? ['verify', g.compare] : ['test', describe(g.restore)];
-    if (!state.seenPlan) return ['plan', describe(state.on && state.idleChecked && state.rc === 1 && state.re === 0.47 ? g.eight : g.plan)];
-    if (!onTarget) return [part === 'rc' ? 'inspect' : 'inspect-emitter', describe(g.inspect)];
-    if (state.on) return ['power', describe(g.cut)];
-    if (Number(el('spare').value) === state[part]) return ['spare', describe(g.choose)];
-    return ['fit', describe(g.fit)];
+  const d = copy.demo;
+  const compact = new Intl.NumberFormat(document.documentElement.lang);
+  const resistance = n => n < 1 ? compact.format(n * 1000) + ' Ω' : compact.format(n) + ' kΩ';
+  function paintBands(element, value) {
+    [...codes[value], 'gold'].forEach((color, i) => { element.querySelectorAll('i')[i].style.backgroundColor = paint[color]; });
   }
-  function showGuide() {
-    const step = guideStep();
-    el('coach').hidden = !step;
-    document.querySelector('.guided-target')?.classList.remove('guided-target');
-    if (!step) return;
-    const [target, instruction] = step;
-    const control = target === 'plan' ? document.querySelector('.diagram summary') : el(target);
-    control.classList.add('guided-target');
-    el('instruction').textContent = instruction;
-    el('guide-action').dataset.target = target;
-    el('guide-action').hidden = target === 'spare';
-    el('guide-action').textContent = target === 'probe' ? copy.probe : control.textContent.trim();
-    el('guide-spare').hidden = target !== 'spare' && target !== 'fit';
-    el('guide-spare').value = target === 'spare' ? '' : el('spare').value;
+  function updateBench() {
+    const measured = state.on && state.idleChecked;
+    const finished = solved();
+    const part = state.re === 0.47 ? 'rc' : 're';
+    const nominal = part === 'rc' ? 4.7 : 0.47;
+    const right = state.rc === 4.7 && state.re === 0.47;
+    const name = part === 'rc' ? 'Rᴄ' : 'Rᴇ';
+    el('reading').textContent = measured ? fmt.format(idle(state.rc)) + ' V' : '— V';
+    el('repair').hidden = !measured || finished;
+    el('hear-before').hidden = !state.compared;
+    el('hear-current').textContent = state.compared ? d.after : d.listen;
+    el('hear-current').disabled = !state.on || state.level === 'mute';
+    el('brief').hidden = measured;
+    el('mounted').textContent = name + ' · ' + resistance(state[part]);
+    el('nominal').textContent = name + ' · ' + resistance(nominal);
+    el('decision').textContent = right ? d.right : state.fitted ? (traceDescription() === copy.clean ? copy.recheck : d.wrong) : d.choose;
+    el('parts').hidden = right;
+    el('auto').hidden = right;
+    el('signal-test').hidden = !right;
+    el('restart').hidden = !state.probed && !state.fitted && !state.compared;
+    el('fit-note').textContent = state.on ? copy.cutFirst : copy.off;
+    for (const key of document.querySelectorAll('[data-install]')) {
+      const value = Number(key.dataset.install);
+      key.hidden = part === 'rc' ? value === 0.47 : value === 8.2;
+      key.disabled = value === state[part];
+    }
+    for (const key of document.querySelectorAll('[data-manual]')) {
+      key.disabled = state.on || Number(key.dataset.manual) === state[state.part];
+    }
   }
   function render(note = '') {
     if (state.on && state.probed && state.level === 'mute') state.idleChecked = true;
@@ -125,7 +122,7 @@
     el('feedback').hidden = state.compared;
     el('feedback').textContent = note || traceDescription();
     el('complete').hidden = !solved();
-    showGuide();
+    updateBench();
   }
   for (const id of Object.keys(swing)) el(id).onclick = () => {
     state.level = id;
@@ -147,17 +144,49 @@
       const close = state.part === part && !el('drawer').hidden;
       state.part = part;
       el('drawer').hidden = close;
-      el('spare').value = String(state[part]);
       render();
     };
   }
-  el('fit').onclick = () => {
-    if (state.on) return render(copy.cutFirst);
-    state[state.part] = Number(el('spare').value);
+  function fit(part, value) {
+    state[part] = value;
+    state.fitted = true;
     state.idleChecked = false;
     state.probed = false;
     state.compared = false;
-    render(copy.fitted);
+  }
+  function takeIdleReading() {
+    state.on = true;
+    state.level = 'mute';
+    state.probed = true;
+    state.idleChecked = true;
+    state.compared = false;
+  }
+  el('board-probe').onclick = () => {
+    takeIdleReading();
+    state.level = 'test';
+    render();
+  };
+  for (const key of document.querySelectorAll('[data-install]')) {
+    key.onclick = () => {
+      const part = state.re === 0.47 ? 'rc' : 're';
+      state.on = false;
+      fit(part, Number(key.dataset.install));
+      takeIdleReading();
+      state.level = 'test';
+      render();
+      if (!el('signal-test').hidden) el('signal-test').focus({preventScroll:true});
+    };
+  }
+  for (const key of document.querySelectorAll('[data-manual]')) {
+    key.onclick = () => {
+      if (state.on) return;
+      fit(state.part, Number(key.dataset.manual));
+      render(copy.fitted);
+    };
+  }
+  el('signal-test').onclick = () => {
+    state.level = 'test';
+    el('verify').click();
   };
   el('verify').onclick = () => {
     if (!state.on) return render(copy.turnOn);
@@ -171,30 +200,47 @@
   el('restart').onclick = () => {
     state = initial();
     el('drawer').hidden = true;
-    el('spare').selectedIndex = 0;
     document.querySelectorAll('main details').forEach(d => { d.open = false; });
     render();
   };
-  document.querySelector('.diagram').addEventListener('toggle', event => {
-    if (event.currentTarget.open) { state.seenPlan = true; showGuide(); }
-  });
-  el('spare').onchange = showGuide;
-  el('guide-spare').onchange = () => {
-    if (!el('guide-spare').value) return;
-    el('spare').value = el('guide-spare').value;
-    showGuide();
-  };
-  el('guide-action').onclick = () => {
-    const target = el('guide-action').dataset.target;
-    if (target === 'plan') {
-      document.querySelector('.diagram').open = true;
-      state.seenPlan = true;
-      showGuide();
-    } else {
-      el(target).click();
-    }
-    if (!el('guide-spare').hidden && el('guide-action').hidden) el('guide-spare').focus({preventScroll:true});
-  };
+  // Play a short, DC-free sample of the same clipped waveform drawn on the scope.
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  let audio, playing;
+  async function listen(before) {
+    try {
+      audio ??= new AudioEngine();
+      await audio.resume();
+      if (playing) playing.stop();
+      const rate = audio.sampleRate;
+      const buffer = audio.createBuffer(1, rate, rate);
+      const samples = buffer.getChannelData(0);
+      const rc = before ? 1 : state.rc;
+      const re = before ? 0.47 : state.re;
+      const amplitude = before ? swing.test : swing[state.level];
+      let total = 0;
+      for (let i = 0; i < samples.length; i++) {
+        samples[i] = output(rc, amplitude * Math.sin(2 * Math.PI * 220 * i / rate), re);
+        total += samples[i];
+      }
+      const mean = total / samples.length;
+      for (let i = 0; i < samples.length; i++) {
+        const fade = Math.min(1, i / (rate * 0.02), (samples.length - i) / (rate * 0.04));
+        samples[i] = (samples[i] - mean) * 0.055 * fade;
+      }
+      const source = audio.createBufferSource();
+      source.buffer = buffer;
+      source.connect(audio.destination);
+      source.onended = () => { source.disconnect(); if (playing === source) playing = null; };
+      playing = source;
+      source.start();
+    } catch { el('listen').hidden = true; }
+  }
+  if (AudioEngine) {
+    el('listen').hidden = false;
+    el('hear-before').onclick = () => listen(true);
+    el('hear-current').onclick = () => listen(false);
+  }
+  for (const part of document.querySelectorAll('[data-bands]')) paintBands(part, Number(part.dataset.bands));
   el('controls').hidden = false;
   render();
 })();

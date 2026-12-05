@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091c1b">
-  <title>¿Por qué se aplana la onda? · Circuit Detective</title>
-  <meta name="description" content="Un amplificador acaba de volver del taller. La señal de entrada es sinusoidal, pero la cresta de salida sale recortada. Localiza la resistencia equivocada y prueba el amplificador con el nivel de entrada original.">
+  <title>El amplificador distorsiona el sonido · Circuit Detective</title>
+  <meta name="description" content="La onda verde entra limpia. La amarilla sale con la cresta recortada. Toca el punto C de la placa para medir la tensión de reposo.">
   <link rel="canonical" href="https://xerxex52.github.io/Circuit-Detective/transistor/es/">
   <link rel="alternate" hreflang="fr" href="https://xerxex52.github.io/Circuit-Detective/transistor/fr/">
   <link rel="alternate" hreflang="en" href="https://xerxex52.github.io/Circuit-Detective/transistor/en/">
@@ -13,11 +13,11 @@
   <link rel="alternate" hreflang="pt-PT" href="https://xerxex52.github.io/Circuit-Detective/transistor/pt-PT/">
   <link rel="alternate" hreflang="ja" href="https://xerxex52.github.io/Circuit-Detective/transistor/ja/">
   <link rel="alternate" hreflang="zh-Hant" href="https://xerxex52.github.io/Circuit-Detective/transistor/zh-Hant/">
-  <meta property="og:title" content="¿Por qué se aplana la onda? · Circuit Detective">
-  <meta property="og:description" content="Un amplificador acaba de volver del taller. La señal de entrada es sinusoidal, pero la cresta de salida sale recortada. Localiza la resistencia equivocada y prueba el amplificador con el nivel de entrada original.">
+  <meta property="og:title" content="El amplificador distorsiona el sonido · Circuit Detective">
+  <meta property="og:description" content="La onda verde entra limpia. La amarilla sale con la cresta recortada. Toca el punto C de la placa para medir la tensión de reposo.">
   <meta property="og:image" content="https://xerxex52.github.io/Circuit-Detective/assets/transistor-q1.webp">
   <link rel="icon" href="../../assets/icon.webp"><link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../challenge.css?v=guided3"><script defer src="../challenge.js?v=guided3"></script>
+  <link rel="stylesheet" href="../challenge.css?v=bench4"><script defer src="../challenge.js?v=bench4"></script>
 </head>
 <body class="challenge">
 <header><div class="challenge-bar">
@@ -32,9 +32,20 @@
 </div></header>
 <main class="bench">
   <div class="case-file">
-    <h1>¿Por qué se aplana la onda?</h1>
-    <p class="brief">Un amplificador acaba de volver del taller. La señal de entrada es sinusoidal, pero la cresta de salida sale recortada. Localiza la resistencia equivocada y prueba el amplificador con el nivel de entrada original.</p>
-    <figure class="board"><svg viewBox="220 218 456 205" role="img" aria-label="Una punta de prueba junto al colector del transistor Q1 en la placa del juego."><image href="../../assets/transistor-q1.webp" width="900" height="725"/></svg></figure>
+    <h1>El amplificador distorsiona el sonido</h1>
+    <p class="brief" id="brief">La onda verde entra limpia. La amarilla sale con la cresta recortada. Toca el punto C de la placa para medir la tensión de reposo.</p>
+    <div class="board">
+      <svg viewBox="220 218 456 205" role="img" aria-label="Una punta de prueba junto al colector del transistor Q1 en la placa del juego."><image href="../../assets/transistor-q1.webp" width="900" height="725"/></svg>
+      <button type="button" id="board-probe" aria-label="Medir el colector"><span>C</span> Medir</button>
+      <div class="readout"><small>Tensión de reposo</small><output id="reading" aria-live="polite">— V</output></div>
+    </div>
+    <div id="repair" hidden>
+      <div class="spec-pair"><div><small>En la placa</small><strong id="mounted"></strong></div><div><small>En el esquema</small><strong id="nominal"></strong></div></div>
+      <p class="decision" id="decision" role="status"></p>
+      <div id="parts" class="parts"><button type="button" class="spare-key" data-install="2.2"><span class="part" data-bands="2.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>2,2 kΩ</b><small>Montar</small></button><button type="button" class="spare-key" data-install="4.7"><span class="part" data-bands="4.7" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>4,7 kΩ</b><small>Montar</small></button><button type="button" class="spare-key" data-install="8.2"><span class="part" data-bands="8.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>8,2 kΩ</b><small>Montar</small></button><button type="button" class="spare-key" data-install="0.47"><span class="part" data-bands="0.47" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>470 Ω</b><small>Montar</small></button></div>
+      <small id="auto">El banco corta la alimentación para cambiar la pieza, vuelve a encender el amplificador y mide de nuevo.</small>
+      <button type="button" id="signal-test" class="test-key" hidden>Probar la señal →</button>
+    </div>
     <details class="diagram"><summary>Ver el esquema de referencia</summary>
       <figure><div class="branch" dir="ltr"><b>+9 V</b><i></i><span>R<sub>C</sub> · 4,7 kΩ</span><i></i><b>● C · Q1</b></div>
       <div class="branch" dir="ltr" aria-label="Rama del emisor"><b>Q1 · E</b><i></i><span>R<sub>E</sub> · 470 Ω</span><i></i><b>GND</b></div>
@@ -42,18 +53,10 @@
     </details>
   </div>
   <section class="instrument" aria-labelledby="instrument-label">
-    <section class="coach" id="coach" aria-labelledby="coach-title" hidden>
-      <h2 id="coach-title">Tu siguiente paso</h2>
-      <div aria-live="polite" aria-atomic="true"><p id="instruction"></p></div>
-      <div class="actions">
-        <select id="guide-spare" aria-label="Resistencia de repuesto" hidden><option value="">Resistencia de repuesto</option><option value="0.47">470 Ω</option><option value="1">1 kΩ</option><option value="2.2">2,2 kΩ</option><option value="4.7">4,7 kΩ</option><option value="8.2">8,2 kΩ</option></select>
-        <button type="button" id="guide-action">Quitar la señal</button>
-      </div>
-    </section>
     <div class="face"><h2 id="instrument-label">Osciloscopio</h2><button type="button" class="scale" id="zoom" aria-pressed="false" aria-label="Ampliar la curva">×1</button></div>
     <figure class="display">
       <svg viewBox="0 0 640 286" role="img" aria-labelledby="trace-title trace-state">
-        <title id="trace-title">Osciloscopio · Entrada / Salida</title><desc id="trace-state">Un amplificador acaba de volver del taller. La señal de entrada es sinusoidal, pero la cresta de salida sale recortada. Localiza la resistencia equivocada y prueba el amplificador con el nivel de entrada original.</desc>
+        <title id="trace-title">Osciloscopio · Entrada / Salida</title><desc id="trace-state">La onda verde entra limpia. La amarilla sale con la cresta recortada. Toca el punto C de la placa para medir la tensión de reposo.</desc>
         <defs><pattern id="grid" width="32" height="22" patternUnits="userSpaceOnUse"><path d="M32 0H0V22" fill="none" stroke="#304842" stroke-width="1"/></pattern></defs>
         <rect width="640" height="286" fill="url(#grid)"/>
         <path class="baseline" d="M0 75H640M0 210H640"/>
@@ -63,9 +66,10 @@
         <text class="channel output" x="14" y="151">CH2 · Salida</text>
       </svg>
     </figure>
-    <div id="comparison" tabindex="-1" hidden><p id="verdict"></p><div id="complete" hidden><a class="store-link" href="https://apps.apple.com/app/circuit-detective/id6813993713?pt=128969642&amp;ct=web_q1_es&amp;mt=8">Seguir jugando en iPhone o iPad <span aria-hidden="true">↗</span></a></div></div>
+    <div class="listen" id="listen" hidden><button type="button" id="hear-before">Escuchar el antes</button><button type="button" id="hear-current">Escuchar el amplificador</button></div>
+    <div id="comparison" tabindex="-1" hidden><p id="verdict"></p><div id="complete" hidden><strong>Amplificador reparado</strong><p>Un LED que sigue encendido, un condensador que pierde carga… Te esperan más circuitos en el banco de trabajo.</p><a class="store-link" href="https://apps.apple.com/app/circuit-detective/id6813993713?pt=128969642&amp;ct=web_q1_es&amp;mt=8">Seguir jugando en iPhone o iPad <span aria-hidden="true">↗</span></a><a class="film-link" href="../../es/index.html#film">Ver el juego en acción →</a></div></div>
     <noscript><p class="controls">Activa JavaScript para usar el osciloscopio.</p></noscript>
-    <div class="controls" id="controls" hidden>
+    <details class="manual"><summary>Controles manuales</summary><div class="controls" id="controls" hidden>
       <fieldset><legend>Generador de señal</legend><div class="actions" id="levels">
         <button type="button" id="mute">Quitar la señal</button><button type="button" id="weak">Señal débil</button><button type="button" id="test">Nivel original</button>
       </div></fieldset>
@@ -77,16 +81,15 @@
           <button type="button" id="probe"><span class="pad" aria-hidden="true">C</span>Medir el colector</button>
       </div><output id="meter" aria-live="polite"></output></fieldset>
       <div id="drawer" hidden>
-        <p id="bands"></p><label for="spare">Resistencia de repuesto</label>
-        <div class="actions"><select id="spare"><option value="0.47">470 Ω</option><option value="1">1 kΩ</option><option value="2.2">2,2 kΩ</option><option value="4.7">4,7 kΩ</option><option value="8.2">8,2 kΩ</option></select><button type="button" id="fit">Montar esta resistencia</button></div>
+        <p id="bands"></p><p id="fit-note"></p><div class="parts"><button type="button" class="spare-key" data-manual="0.47"><span class="part" data-bands="0.47" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>470 Ω</b><small>Montar</small></button><button type="button" class="spare-key" data-manual="1"><span class="part" data-bands="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>1 kΩ</b><small>Montar</small></button><button type="button" class="spare-key" data-manual="2.2"><span class="part" data-bands="2.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>2,2 kΩ</b><small>Montar</small></button><button type="button" class="spare-key" data-manual="4.7"><span class="part" data-bands="4.7" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>4,7 kΩ</b><small>Montar</small></button><button type="button" class="spare-key" data-manual="8.2"><span class="part" data-bands="8.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>8,2 kΩ</b><small>Montar</small></button></div>
       </div>
       <div class="actions verification"><button type="button" id="verify">Comparar antes y después</button></div>
       <p id="feedback" role="status"></p>
       <details class="help"><summary>¿Una pista?</summary><p id="hint"></p></details>
 
-      <button id="restart" class="restart" type="button">↻ &nbsp;Volver a empezar</button>
-    </div>
+    </div></details>
+    <button id="restart" class="restart" type="button" hidden>↻ &nbsp;Volver a empezar</button>
   </section>
 </main>
-<script type="application/json" id="messages">{"name":"Español","language":"Idioma","home":"Inicio","scope":"Osciloscopio","title":"¿Por qué se aplana la onda?","alt":"Una punta de prueba junto al colector del transistor Q1 en la placa del juego.","input":"Entrada","output":"Salida","zoom":"Ampliar la curva","store":"Seguir jugando en iPhone o iPad","reset":"Volver a empezar","js":"Activa JavaScript para usar el osciloscopio.","intro":"Un amplificador acaba de volver del taller. La señal de entrada es sinusoidal, pero la cresta de salida sale recortada. Localiza la resistencia equivocada y prueba el amplificador con el nivel de entrada original.","diagram":"Ver el esquema de referencia","spec":"Rama del colector de Q1. La corriente de reposo es de unos 1 mA. La realimentación fija la ganancia en alterna.","generator":"Generador de señal","mute":"Quitar la señal","weak":"Señal débil","test":"Nivel original","bench":"Banco de trabajo","turnOff":"Desconectar la alimentación","turnOn":"Conectar la alimentación","probe":"Medir el colector","inspect":"Examinar la resistencia Rᴄ","spares":"Resistencia de repuesto","fit":"Montar esta resistencia","verify":"Comparar antes y después","hint":"¿Una pista?","off":"El amplificador está apagado. Puedes cambiar la resistencia.","quiet":"Entrada sin señal. La línea horizontal de salida indica la tensión de reposo del colector.","high":"Las crestas alcanzan los 9 V de la alimentación. ¿Qué margen queda por encima de la tensión de reposo?","low":"Los valles salen recortados. Con esta resistencia, la tensión del colector baja demasiado y se acerca a la del emisor.","mask":"La señal débil pasa bien. Recupera el nivel original para comprobar si persiste el fallo.","clean":"Ambas crestas son redondeadas. Compara la traza con la original para verificar la reparación.","measureHint":"Deja el amplificador encendido, quita la señal de entrada y mide la tensión del colector respecto a masa.","repairHint":"Compara Rᴄ con el esquema. Marrón–negro–rojo indica 1 kΩ. Amarillo–violeta–rojo indica 4,7 kΩ. Desconecta la alimentación para cambiar la pieza.","checkHint":"Con el amplificador encendido y sin señal, mide el colector. Recupera el nivel de entrada original y compara las trazas.","cutFirst":"Desconecta la alimentación antes de cambiar la resistencia.","fitted":"Resistencia montada. Enciende el amplificador y comprueba la tensión de reposo.","restore":"Vuelve al nivel de entrada original para comparar en las mismas condiciones.","success":"Reparación confirmada. La tensión de reposo del colector ha pasado de 8,0 a 4,3 V. Con la misma entrada, la traza anterior (discontinua) tiene la cresta recortada y la nueva (continua) la tiene redondeada.","colors":{"brown":"marrón","black":"negro","red":"rojo","gold":"oro","yellow":"amarillo","violet":"violeta","grey":"gris"},"inspectEmitter":"Examinar la resistencia Rᴇ","emitterBranch":"Rama del emisor","recheck":"La forma de la onda por sí sola no confirma la reparación. Compara ambas resistencias con el esquema y comprueba la tensión de reposo.","guide":{"title":"Tu siguiente paso","start":"La onda amarilla tiene la cresta plana. Para averiguar por qué, quita primero la señal de entrada. Deja encendido el amplificador.","weak":"Una señal débil puede ocultar el fallo. Quita la señal para medir la tensión de reposo.","muteAgain":"Quita la señal para comprobar la pieza nueva. Deja el amplificador encendido.","probe":"Ahora las dos trazas son horizontales. Es normal. Mide la tensión en el punto C del transistor, llamado colector.","eight":"Mides 8 V. La pila entrega 9 V, así que la salida solo puede subir 1 V más. Abre el esquema para ver qué pieza debes revisar.","plan":"Abre el esquema para ver el valor previsto.","inspect":"El esquema indica {goal} para {part}. Examina qué resistencia se ha montado.","cut":"Las bandas de {part} indican {actual}. El esquema pide {goal}. Desconecta la alimentación antes de cambiarla.","choose":"El amplificador está apagado. Elige {goal} en el menú para sustituir {part}.","fit":"Has elegido {selected}. Monta la resistencia para probar ese valor.","powerTest":"La pieza está montada. Enciende el amplificador para comprobar la reparación.","powerMeasure":"Enciende el amplificador para poder medir su tensión.","restore":"Mides {volts}. Ahora la salida puede subir y bajar. Recupera el nivel de entrada original.","compare":"Compara la onda amarilla con la del principio. ¿La cresta vuelve a ser redondeada?"}}</script>
+<script type="application/json" id="messages">{"name":"Español","language":"Idioma","home":"Inicio","scope":"Osciloscopio","title":"El amplificador distorsiona el sonido","alt":"Una punta de prueba junto al colector del transistor Q1 en la placa del juego.","input":"Entrada","output":"Salida","zoom":"Ampliar la curva","store":"Seguir jugando en iPhone o iPad","reset":"Volver a empezar","js":"Activa JavaScript para usar el osciloscopio.","intro":"La onda verde entra limpia. La amarilla sale con la cresta recortada. Toca el punto C de la placa para medir la tensión de reposo.","diagram":"Ver el esquema de referencia","spec":"Rama del colector de Q1. La corriente de reposo es de unos 1 mA. La realimentación fija la ganancia en alterna.","generator":"Generador de señal","mute":"Quitar la señal","weak":"Señal débil","test":"Nivel original","bench":"Banco de trabajo","turnOff":"Desconectar la alimentación","turnOn":"Conectar la alimentación","probe":"Medir el colector","inspect":"Examinar la resistencia Rᴄ","spares":"Resistencia de repuesto","fit":"Montar esta resistencia","verify":"Comparar antes y después","hint":"¿Una pista?","off":"El amplificador está apagado. Puedes cambiar la resistencia.","quiet":"Entrada sin señal. La línea horizontal de salida indica la tensión de reposo del colector.","high":"Las crestas alcanzan los 9 V de la alimentación. ¿Qué margen queda por encima de la tensión de reposo?","low":"Los valles salen recortados. Con esta resistencia, la tensión del colector baja demasiado y se acerca a la del emisor.","mask":"La señal débil pasa bien. Recupera el nivel original para comprobar si persiste el fallo.","clean":"Ambas crestas son redondeadas. Compara la traza con la original para verificar la reparación.","measureHint":"Deja el amplificador encendido, quita la señal de entrada y mide la tensión del colector respecto a masa.","repairHint":"Compara Rᴄ con el esquema. Marrón–negro–rojo indica 1 kΩ. Amarillo–violeta–rojo indica 4,7 kΩ. Desconecta la alimentación para cambiar la pieza.","checkHint":"Con el amplificador encendido y sin señal, mide el colector. Recupera el nivel de entrada original y compara las trazas.","cutFirst":"Desconecta la alimentación antes de cambiar la resistencia.","fitted":"Resistencia montada. Enciende el amplificador y comprueba la tensión de reposo.","restore":"Vuelve al nivel de entrada original para comparar en las mismas condiciones.","success":"Reparación confirmada. La tensión de reposo del colector ha pasado de 8,0 a 4,3 V. Con la misma entrada, la traza anterior (discontinua) tiene la cresta recortada y la nueva (continua) la tiene redondeada.","colors":{"brown":"marrón","black":"negro","red":"rojo","gold":"oro","yellow":"amarillo","violet":"violeta","grey":"gris"},"inspectEmitter":"Examinar la resistencia Rᴇ","emitterBranch":"Rama del emisor","recheck":"La forma de la onda por sí sola no confirma la reparación. Compara ambas resistencias con el esquema y comprueba la tensión de reposo.","demo":{"title":"El amplificador distorsiona el sonido","intro":"La onda verde entra limpia. La amarilla sale con la cresta recortada. Toca el punto C de la placa para medir la tensión de reposo.","probe":"Medir","idle":"Tensión de reposo","fitted":"En la placa","plan":"En el esquema","choose":"La pila entrega 9 V. Con 8 V en reposo solo queda 1 V de margen. Compara la pieza montada con el esquema y toca la resistencia que quieras instalar.","wrong":"Has cambiado la pieza. La onda amarilla sigue recortada. Prueba el valor del esquema.","right":"La resistencia nueva está montada. Comprueba la cresta con el nivel de entrada original.","test":"Probar la señal","done":"Amplificador reparado","manual":"Controles manuales","film":"Ver el juego en acción","pitch":"Un LED que sigue encendido, un condensador que pierde carga… Te esperan más circuitos en el banco de trabajo.","install":"Montar","auto":"El banco corta la alimentación para cambiar la pieza, vuelve a encender el amplificador y mide de nuevo.","listen":"Escuchar el amplificador","before":"Escuchar el antes","after":"Escuchar el después"}}</script>
 </body></html>

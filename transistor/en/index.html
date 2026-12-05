@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091c1b">
-  <title>Why is the waveform flat on top? · Circuit Detective</title>
-  <meta name="description" content="An amplifier just came back from repair. A clean sine wave goes in, but the output is flat on top. Someone fitted the wrong resistor. Find it, then test the amp at the original input level.">
+  <title>The amp that distorts the sound · Circuit Detective</title>
+  <meta name="description" content="The green wave goes in clean. The yellow wave comes out flat on top. Tap point C on the board to measure the idle voltage.">
   <link rel="canonical" href="https://xerxex52.github.io/Circuit-Detective/transistor/en/">
   <link rel="alternate" hreflang="fr" href="https://xerxex52.github.io/Circuit-Detective/transistor/fr/">
   <link rel="alternate" hreflang="en" href="https://xerxex52.github.io/Circuit-Detective/transistor/en/">
@@ -13,11 +13,11 @@
   <link rel="alternate" hreflang="pt-PT" href="https://xerxex52.github.io/Circuit-Detective/transistor/pt-PT/">
   <link rel="alternate" hreflang="ja" href="https://xerxex52.github.io/Circuit-Detective/transistor/ja/">
   <link rel="alternate" hreflang="zh-Hant" href="https://xerxex52.github.io/Circuit-Detective/transistor/zh-Hant/">
-  <meta property="og:title" content="Why is the waveform flat on top? · Circuit Detective">
-  <meta property="og:description" content="An amplifier just came back from repair. A clean sine wave goes in, but the output is flat on top. Someone fitted the wrong resistor. Find it, then test the amp at the original input level.">
+  <meta property="og:title" content="The amp that distorts the sound · Circuit Detective">
+  <meta property="og:description" content="The green wave goes in clean. The yellow wave comes out flat on top. Tap point C on the board to measure the idle voltage.">
   <meta property="og:image" content="https://xerxex52.github.io/Circuit-Detective/assets/transistor-q1.webp">
   <link rel="icon" href="../../assets/icon.webp"><link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../challenge.css?v=guided3"><script defer src="../challenge.js?v=guided3"></script>
+  <link rel="stylesheet" href="../challenge.css?v=bench4"><script defer src="../challenge.js?v=bench4"></script>
 </head>
 <body class="challenge">
 <header><div class="challenge-bar">
@@ -32,9 +32,20 @@
 </div></header>
 <main class="bench">
   <div class="case-file">
-    <h1>Why is the waveform flat on top?</h1>
-    <p class="brief">An amplifier just came back from repair. A clean sine wave goes in, but the output is flat on top. Someone fitted the wrong resistor. Find it, then test the amp at the original input level.</p>
-    <figure class="board"><svg viewBox="220 218 456 205" role="img" aria-label="A probe beside the collector of transistor Q1 on the in-game circuit board."><image href="../../assets/transistor-q1.webp" width="900" height="725"/></svg></figure>
+    <h1>The amp that distorts the sound</h1>
+    <p class="brief" id="brief">The green wave goes in clean. The yellow wave comes out flat on top. Tap point C on the board to measure the idle voltage.</p>
+    <div class="board">
+      <svg viewBox="220 218 456 205" role="img" aria-label="A probe beside the collector of transistor Q1 on the in-game circuit board."><image href="../../assets/transistor-q1.webp" width="900" height="725"/></svg>
+      <button type="button" id="board-probe" aria-label="Probe the collector"><span>C</span> Measure</button>
+      <div class="readout"><small>Idle reading</small><output id="reading" aria-live="polite">— V</output></div>
+    </div>
+    <div id="repair" hidden>
+      <div class="spec-pair"><div><small>On the board</small><strong id="mounted"></strong></div><div><small>On the schematic</small><strong id="nominal"></strong></div></div>
+      <p class="decision" id="decision" role="status"></p>
+      <div id="parts" class="parts"><button type="button" class="spare-key" data-install="2.2"><span class="part" data-bands="2.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>2.2 kΩ</b><small>Fit</small></button><button type="button" class="spare-key" data-install="4.7"><span class="part" data-bands="4.7" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>4.7 kΩ</b><small>Fit</small></button><button type="button" class="spare-key" data-install="8.2"><span class="part" data-bands="8.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>8.2 kΩ</b><small>Fit</small></button><button type="button" class="spare-key" data-install="0.47"><span class="part" data-bands="0.47" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>470 Ω</b><small>Fit</small></button></div>
+      <small id="auto">The bench powers down to fit the part, then powers back up and takes a fresh reading.</small>
+      <button type="button" id="signal-test" class="test-key" hidden>Test the signal →</button>
+    </div>
     <details class="diagram"><summary>View reference schematic</summary>
       <figure><div class="branch" dir="ltr"><b>+9 V</b><i></i><span>R<sub>C</sub> · 4.7 kΩ</span><i></i><b>● C · Q1</b></div>
       <div class="branch" dir="ltr" aria-label="Emitter branch"><b>Q1 · E</b><i></i><span>R<sub>E</sub> · 470 Ω</span><i></i><b>GND</b></div>
@@ -42,18 +53,10 @@
     </details>
   </div>
   <section class="instrument" aria-labelledby="instrument-label">
-    <section class="coach" id="coach" aria-labelledby="coach-title" hidden>
-      <h2 id="coach-title">Your next move</h2>
-      <div aria-live="polite" aria-atomic="true"><p id="instruction"></p></div>
-      <div class="actions">
-        <select id="guide-spare" aria-label="Replacement resistor" hidden><option value="">Replacement resistor</option><option value="0.47">470 Ω</option><option value="1">1 kΩ</option><option value="2.2">2.2 kΩ</option><option value="4.7">4.7 kΩ</option><option value="8.2">8.2 kΩ</option></select>
-        <button type="button" id="guide-action">Mute input</button>
-      </div>
-    </section>
     <div class="face"><h2 id="instrument-label">Oscilloscope</h2><button type="button" class="scale" id="zoom" aria-pressed="false" aria-label="Zoom in on the trace">×1</button></div>
     <figure class="display">
       <svg viewBox="0 0 640 286" role="img" aria-labelledby="trace-title trace-state">
-        <title id="trace-title">Oscilloscope · Input / Output</title><desc id="trace-state">An amplifier just came back from repair. A clean sine wave goes in, but the output is flat on top. Someone fitted the wrong resistor. Find it, then test the amp at the original input level.</desc>
+        <title id="trace-title">Oscilloscope · Input / Output</title><desc id="trace-state">The green wave goes in clean. The yellow wave comes out flat on top. Tap point C on the board to measure the idle voltage.</desc>
         <defs><pattern id="grid" width="32" height="22" patternUnits="userSpaceOnUse"><path d="M32 0H0V22" fill="none" stroke="#304842" stroke-width="1"/></pattern></defs>
         <rect width="640" height="286" fill="url(#grid)"/>
         <path class="baseline" d="M0 75H640M0 210H640"/>
@@ -63,9 +66,10 @@
         <text class="channel output" x="14" y="151">CH2 · Output</text>
       </svg>
     </figure>
-    <div id="comparison" tabindex="-1" hidden><p id="verdict"></p><div id="complete" hidden><a class="store-link" href="https://apps.apple.com/app/circuit-detective/id6813993713?pt=128969642&amp;ct=web_q1_en&amp;mt=8">Keep playing on iPhone or iPad <span aria-hidden="true">↗</span></a></div></div>
+    <div class="listen" id="listen" hidden><button type="button" id="hear-before">Listen before</button><button type="button" id="hear-current">Hear the amp</button></div>
+    <div id="comparison" tabindex="-1" hidden><p id="verdict"></p><div id="complete" hidden><strong>Amplifier repaired</strong><p>An LED that stays on, a capacitor losing its charge… More circuits are waiting on the workbench.</p><a class="store-link" href="https://apps.apple.com/app/circuit-detective/id6813993713?pt=128969642&amp;ct=web_q1_en&amp;mt=8">Keep playing on iPhone or iPad <span aria-hidden="true">↗</span></a><a class="film-link" href="../../en/index.html#film">See the game in action →</a></div></div>
     <noscript><p class="controls">Enable JavaScript to use the oscilloscope.</p></noscript>
-    <div class="controls" id="controls" hidden>
+    <details class="manual"><summary>Manual controls</summary><div class="controls" id="controls" hidden>
       <fieldset><legend>Signal generator</legend><div class="actions" id="levels">
         <button type="button" id="mute">Mute input</button><button type="button" id="weak">Weak signal</button><button type="button" id="test">Original level</button>
       </div></fieldset>
@@ -77,16 +81,15 @@
           <button type="button" id="probe"><span class="pad" aria-hidden="true">C</span>Probe the collector</button>
       </div><output id="meter" aria-live="polite"></output></fieldset>
       <div id="drawer" hidden>
-        <p id="bands"></p><label for="spare">Replacement resistor</label>
-        <div class="actions"><select id="spare"><option value="0.47">470 Ω</option><option value="1">1 kΩ</option><option value="2.2">2.2 kΩ</option><option value="4.7">4.7 kΩ</option><option value="8.2">8.2 kΩ</option></select><button type="button" id="fit">Fit this resistor</button></div>
+        <p id="bands"></p><p id="fit-note"></p><div class="parts"><button type="button" class="spare-key" data-manual="0.47"><span class="part" data-bands="0.47" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>470 Ω</b><small>Fit</small></button><button type="button" class="spare-key" data-manual="1"><span class="part" data-bands="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>1 kΩ</b><small>Fit</small></button><button type="button" class="spare-key" data-manual="2.2"><span class="part" data-bands="2.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>2.2 kΩ</b><small>Fit</small></button><button type="button" class="spare-key" data-manual="4.7"><span class="part" data-bands="4.7" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>4.7 kΩ</b><small>Fit</small></button><button type="button" class="spare-key" data-manual="8.2"><span class="part" data-bands="8.2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>8.2 kΩ</b><small>Fit</small></button></div>
       </div>
       <div class="actions verification"><button type="button" id="verify">Compare before and after</button></div>
       <p id="feedback" role="status"></p>
       <details class="help"><summary>Need a hint?</summary><p id="hint"></p></details>
 
-      <button id="restart" class="restart" type="button">↻ &nbsp;Start over</button>
-    </div>
+    </div></details>
+    <button id="restart" class="restart" type="button" hidden>↻ &nbsp;Start over</button>
   </section>
 </main>
-<script type="application/json" id="messages">{"name":"English","language":"Language","home":"Home","scope":"Oscilloscope","title":"Why is the waveform flat on top?","alt":"A probe beside the collector of transistor Q1 on the in-game circuit board.","input":"Input","output":"Output","zoom":"Zoom in on the trace","store":"Keep playing on iPhone or iPad","reset":"Start over","js":"Enable JavaScript to use the oscilloscope.","intro":"An amplifier just came back from repair. A clean sine wave goes in, but the output is flat on top. Someone fitted the wrong resistor. Find it, then test the amp at the original input level.","diagram":"View reference schematic","spec":"Q1 collector branch. The idle current is about 1 mA. AC feedback sets the signal gain.","generator":"Signal generator","mute":"Mute input","weak":"Weak signal","test":"Original level","bench":"Workbench","turnOff":"Switch power off","turnOn":"Switch power on","probe":"Probe the collector","inspect":"Inspect resistor Rᴄ","spares":"Replacement resistor","fit":"Fit this resistor","verify":"Compare before and after","hint":"Need a hint?","off":"The amp is off. You can replace the resistor.","quiet":"Input muted. The flat output trace shows the collector’s idle voltage.","high":"The peaks hit the 9 V supply rail. How much room is there between the idle voltage and that ceiling?","low":"The troughs are clipped. With this resistor, the collector voltage drops too close to the emitter voltage.","mask":"The weak signal gets through. Restore the original level to see whether the fault is still there.","clean":"Both peaks are rounded. Compare with the original trace to verify the repair.","measureHint":"Keep the amp powered, mute the input and measure the collector voltage relative to ground.","repairHint":"Check Rᴄ against the schematic. Brown–black–red is 1 kΩ. Yellow–violet–red is 4.7 kΩ. Switch off the power to replace the part.","checkHint":"With the amp on, measure the collector with the input muted. Restore the original level and compare the traces.","cutFirst":"Switch off the amp before replacing the resistor.","fitted":"Resistor fitted. Power up and check the idle voltage.","restore":"Restore the original input level for a fair comparison.","success":"Repair confirmed. The idle collector voltage went from 8.0 to 4.3 V. At the same input level, the old trace (dashed) clips at the top. The new trace (solid) has rounded peaks.","colors":{"brown":"brown","black":"black","red":"red","gold":"gold","yellow":"yellow","violet":"violet","grey":"grey"},"inspectEmitter":"Inspect resistor Rᴇ","emitterBranch":"Emitter branch","recheck":"The waveform alone does not confirm the repair. Compare both resistors with the schematic and check the idle voltage.","guide":{"title":"Your next move","start":"The yellow wave has a flat top. To find out why, first mute the signal going into the amp. Leave the power on.","weak":"A weak signal can hide the fault. Mute the input so you can measure the idle voltage.","muteAgain":"Mute the input to check the new part. Keep the amp powered.","probe":"Both traces are flat now. That’s expected. Measure point C on the transistor, called the collector.","eight":"You read 8 V. The battery supplies 9 V, so the output can only rise another 1 V. Open the schematic to find the part to check.","plan":"Open the schematic to see the intended resistance.","inspect":"The schematic specifies {goal} for {part}. Inspect that resistor to see what was actually fitted.","cut":"The bands on {part} read {actual}. The schematic calls for {goal}. Switch off the power before replacing it.","choose":"The amp is off. Choose {goal} from the menu to replace {part}.","fit":"You chose {selected}. Fit the resistor to try that value.","powerTest":"The part is fitted. Power the amp back on to check your repair.","powerMeasure":"Switch the amp back on so you can measure its voltage.","restore":"You measured {volts}. The output now has room to swing both ways. Restore the original input level.","compare":"Look at the yellow wave. Compare it with the original to check whether the peak is rounded again."}}</script>
+<script type="application/json" id="messages">{"name":"English","language":"Language","home":"Home","scope":"Oscilloscope","title":"The amp that distorts the sound","alt":"A probe beside the collector of transistor Q1 on the in-game circuit board.","input":"Input","output":"Output","zoom":"Zoom in on the trace","store":"Keep playing on iPhone or iPad","reset":"Start over","js":"Enable JavaScript to use the oscilloscope.","intro":"The green wave goes in clean. The yellow wave comes out flat on top. Tap point C on the board to measure the idle voltage.","diagram":"View reference schematic","spec":"Q1 collector branch. The idle current is about 1 mA. AC feedback sets the signal gain.","generator":"Signal generator","mute":"Mute input","weak":"Weak signal","test":"Original level","bench":"Workbench","turnOff":"Switch power off","turnOn":"Switch power on","probe":"Probe the collector","inspect":"Inspect resistor Rᴄ","spares":"Replacement resistor","fit":"Fit this resistor","verify":"Compare before and after","hint":"Need a hint?","off":"The amp is off. You can replace the resistor.","quiet":"Input muted. The flat output trace shows the collector’s idle voltage.","high":"The peaks hit the 9 V supply rail. How much room is there between the idle voltage and that ceiling?","low":"The troughs are clipped. With this resistor, the collector voltage drops too close to the emitter voltage.","mask":"The weak signal gets through. Restore the original level to see whether the fault is still there.","clean":"Both peaks are rounded. Compare with the original trace to verify the repair.","measureHint":"Keep the amp powered, mute the input and measure the collector voltage relative to ground.","repairHint":"Check Rᴄ against the schematic. Brown–black–red is 1 kΩ. Yellow–violet–red is 4.7 kΩ. Switch off the power to replace the part.","checkHint":"With the amp on, measure the collector with the input muted. Restore the original level and compare the traces.","cutFirst":"Switch off the amp before replacing the resistor.","fitted":"Resistor fitted. Power up and check the idle voltage.","restore":"Restore the original input level for a fair comparison.","success":"Repair confirmed. The idle collector voltage went from 8.0 to 4.3 V. At the same input level, the old trace (dashed) clips at the top. The new trace (solid) has rounded peaks.","colors":{"brown":"brown","black":"black","red":"red","gold":"gold","yellow":"yellow","violet":"violet","grey":"grey"},"inspectEmitter":"Inspect resistor Rᴇ","emitterBranch":"Emitter branch","recheck":"The waveform alone does not confirm the repair. Compare both resistors with the schematic and check the idle voltage.","demo":{"title":"The amp that distorts the sound","intro":"The green wave goes in clean. The yellow wave comes out flat on top. Tap point C on the board to measure the idle voltage.","probe":"Measure","idle":"Idle reading","fitted":"On the board","plan":"On the schematic","choose":"The battery supplies 9 V. At 8 V idle, the output can only rise another volt. Compare the fitted part with the schematic and tap a resistor to install it.","wrong":"The part has changed. The yellow wave still clips. Try the value on the schematic.","right":"The new resistor is in place. Test the peak at the original input level.","test":"Test the signal","done":"Amplifier repaired","manual":"Manual controls","film":"See the game in action","pitch":"An LED that stays on, a capacitor losing its charge… More circuits are waiting on the workbench.","install":"Fit","auto":"The bench powers down to fit the part, then powers back up and takes a fresh reading.","listen":"Hear the amp","before":"Listen before","after":"Listen after"}}</script>
 </body></html>
