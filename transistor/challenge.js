@@ -10,7 +10,7 @@
     yellow: '#efd436', violet: '#9145aa', grey: '#83898b'};
   const codes = {0.47: ['yellow','violet','brown'], 1: ['brown','black','red'], 2.2: ['red','red','red'],
     4.7: ['yellow','violet','red'], 8.2: ['grey','red','red']};
-  const initial = () => ({on: true, level: 'test', rc: 1, re: 0.47, part: 'rc', probed: false, idleChecked: false, zoom: false, compared: false});
+  const initial = () => ({on: true, level: 'test', rc: 1, re: 0.47, part: 'rc', seenPlan: false, probed: false, idleChecked: false, zoom: false, compared: false});
   let state = initial();
 
   const floor = emitterVoltage + 0.2;
@@ -60,6 +60,45 @@
     if (state.rc !== 4.7 && !state.idleChecked) return copy.measureHint;
     return state.rc === 4.7 ? copy.checkHint : copy.repairHint;
   }
+  // Every suggested action uses the same workbench control as free exploration.
+  function guideStep() {
+    const g = copy.guide;
+    const repaired = state.rc === 4.7 && state.re === 0.47;
+    const part = state.re === 0.47 ? 'rc' : 're';
+    const name = part === 'rc' ? 'Rᴄ' : 'Rᴇ';
+    const goal = part === 'rc' ? 4.7 : 0.47;
+    const resistance = r => r < 1 ? (1000 * r) + ' Ω' : new Intl.NumberFormat(document.documentElement.lang).format(r) + ' kΩ';
+    const describe = msg => msg.replaceAll('{part}', name).replaceAll('{actual}', resistance(state[part]))
+      .replaceAll('{selected}', resistance(Number(el('spare').value))).replaceAll('{goal}', resistance(goal)).replaceAll('{volts}', fmt.format(idle(state.rc)) + ' V');
+    const onTarget = !el('drawer').hidden && state.part === part;
+    if (solved()) return null;
+    if (!state.on && (repaired || !state.seenPlan && !onTarget)) return ['power', repaired ? g.powerTest : g.powerMeasure];
+    if (state.on && !state.idleChecked) {
+      if (state.level !== 'mute') return ['mute', state.level === 'weak' ? g.weak : repaired ? g.muteAgain : g.start];
+      return ['probe', g.probe];
+    }
+    if (repaired) return state.level === 'test' ? ['verify', g.compare] : ['test', describe(g.restore)];
+    if (!state.seenPlan) return ['plan', describe(state.on && state.idleChecked && state.rc === 1 && state.re === 0.47 ? g.eight : g.plan)];
+    if (!onTarget) return [part === 'rc' ? 'inspect' : 'inspect-emitter', describe(g.inspect)];
+    if (state.on) return ['power', describe(g.cut)];
+    if (Number(el('spare').value) === state[part]) return ['spare', describe(g.choose)];
+    return ['fit', describe(g.fit)];
+  }
+  function showGuide() {
+    const step = guideStep();
+    el('coach').hidden = !step;
+    document.querySelector('.guided-target')?.classList.remove('guided-target');
+    if (!step) return;
+    const [target, instruction] = step;
+    const control = target === 'plan' ? document.querySelector('.diagram summary') : el(target);
+    control.classList.add('guided-target');
+    el('instruction').textContent = instruction;
+    el('guide-action').dataset.target = target;
+    el('guide-action').hidden = target === 'spare';
+    el('guide-action').textContent = target === 'probe' ? copy.probe : control.textContent.trim();
+    el('guide-spare').hidden = target !== 'spare' && target !== 'fit';
+    el('guide-spare').value = target === 'spare' ? '' : el('spare').value;
+  }
   function render(note = '') {
     if (state.on && state.probed && state.level === 'mute') state.idleChecked = true;
     plot();
@@ -86,6 +125,7 @@
     el('feedback').hidden = state.compared;
     el('feedback').textContent = note || traceDescription();
     el('complete').hidden = !solved();
+    showGuide();
   }
   for (const id of Object.keys(swing)) el(id).onclick = () => {
     state.level = id;
@@ -134,6 +174,26 @@
     el('spare').selectedIndex = 0;
     document.querySelectorAll('main details').forEach(d => { d.open = false; });
     render();
+  };
+  document.querySelector('.diagram').addEventListener('toggle', event => {
+    if (event.currentTarget.open) { state.seenPlan = true; showGuide(); }
+  });
+  el('spare').onchange = showGuide;
+  el('guide-spare').onchange = () => {
+    if (!el('guide-spare').value) return;
+    el('spare').value = el('guide-spare').value;
+    showGuide();
+  };
+  el('guide-action').onclick = () => {
+    const target = el('guide-action').dataset.target;
+    if (target === 'plan') {
+      document.querySelector('.diagram').open = true;
+      state.seenPlan = true;
+      showGuide();
+    } else {
+      el(target).click();
+    }
+    if (!el('guide-spare').hidden && el('guide-action').hidden) el('guide-spare').focus({preventScroll:true});
   };
   el('controls').hidden = false;
   render();

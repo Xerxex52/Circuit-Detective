@@ -92,3 +92,10 @@ fieldset { margin:0 0 16px; padding:0; border:0; min-width:0; }
   .channel { font-size:25px; }
   .axis { font-size:20px; }
 }
+.coach { padding:clamp(16px,2.4vw,27px); background:#18382d; border-bottom:1px solid #536e60; }
+.coach h2 { font-size:1.04rem; letter-spacing:0; color:#bfead3; margin:0 0 5px; }
+.coach p { line-height:1.5; margin:0 0 12px; }
+.coach .actions button { background:#ffcf88; color:#19291e; border-color:#ffcf88; }
+.coach .actions [hidden] { display:none; }
+#guide-spare { font:inherit; max-width:100%; min-height:44px; color:white; background:#142c24; padding:6px; border:1px solid #86b69b; border-radius:6px; }
+.guided-target { outline:2px solid #ffcf88; outline-offset:3px; }

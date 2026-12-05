@@ -17,7 +17,7 @@
   <meta property="og:description" content="一台剛修過的放大器，輸入是平滑的正弦波，輸出波峰卻被削平了。找出裝錯的電阻並更換，再用原來的輸入強度測試。">
   <meta property="og:image" content="https://xerxex52.github.io/Circuit-Detective/assets/transistor-q1.webp">
   <link rel="icon" href="../../assets/icon.webp"><link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../challenge.css?v=repair2"><script defer src="../challenge.js?v=repair2"></script>
+  <link rel="stylesheet" href="../challenge.css?v=guided3"><script defer src="../challenge.js?v=guided3"></script>
 </head>
 <body class="challenge">
 <header><div class="challenge-bar">
@@ -42,6 +42,14 @@
     </details>
   </div>
   <section class="instrument" aria-labelledby="instrument-label">
+    <section class="coach" id="coach" aria-labelledby="coach-title" hidden>
+      <h2 id="coach-title">下一步</h2>
+      <div aria-live="polite" aria-atomic="true"><p id="instruction"></p></div>
+      <div class="actions">
+        <select id="guide-spare" aria-label="替換用電阻" hidden><option value="">替換用電阻</option><option value="0.47">470 Ω</option><option value="1">1 kΩ</option><option value="2.2">2.2 kΩ</option><option value="4.7">4.7 kΩ</option><option value="8.2">8.2 kΩ</option></select>
+        <button type="button" id="guide-action">關閉輸入訊號</button>
+      </div>
+    </section>
     <div class="face"><h2 id="instrument-label">示波器</h2><button type="button" class="scale" id="zoom" aria-pressed="false" aria-label="放大波形">×1</button></div>
     <figure class="display">
       <svg viewBox="0 0 640 286" role="img" aria-labelledby="trace-title trace-state">
@@ -80,5 +88,5 @@
     </div>
   </section>
 </main>
-<script type="application/json" id="messages">{"name":"繁體中文","language":"語言","home":"首頁","scope":"示波器","title":"為什麼波峰變平了？","alt":"遊戲電路板上，探棒正靠近電晶體 Q1 的集極。","input":"輸入","output":"輸出","zoom":"放大波形","store":"在 iPhone 或 iPad 上繼續玩","reset":"再玩一次","js":"請啟用 JavaScript 以操作示波器。","intro":"一台剛修過的放大器，輸入是平滑的正弦波，輸出波峰卻被削平了。找出裝錯的電阻並更換，再用原來的輸入強度測試。","diagram":"查看原設計電路圖","spec":"這是 Q1 的集極支路。靜態電流約為 1 mA，交流增益由負回授決定。","generator":"訊號產生器","mute":"關閉輸入訊號","weak":"弱訊號","test":"原始強度","bench":"工作臺","turnOff":"關閉電源","turnOn":"開啟電源","probe":"量測集極電壓","inspect":"檢查電阻 Rᴄ","spares":"替換用電阻","fit":"裝上這顆電阻","verify":"比較維修前後的波形","hint":"需要提示嗎？","off":"放大器已關機，可以更換電阻。","quiet":"輸入訊號已關閉。輸出的水平線表示集極的靜態電壓。","high":"波峰碰到了 9 V 的電源電壓。從靜態電壓到這個上限，還有多少空間？","low":"波谷被削平了。使用這顆電阻時，集極電壓會降得太接近射極電壓。","mask":"弱訊號可以正常通過。調回原始強度，看看故障是否還在。","clean":"波峰和波谷都恢復圓滑了。和原來的波形比較，確認維修結果。","measureHint":"保持電源開啟，關閉輸入訊號，以接地端為基準量測集極電壓。","repairHint":"對照電路圖檢查 Rᴄ。棕、黑、紅代表 1 kΩ，黃、紫、紅代表 4.7 kΩ。換電阻前先關閉電源。","checkHint":"開啟電源，關閉輸入訊號並量測集極電壓，再調回原始輸入強度比較波形。","cutFirst":"更換電阻前，請先關閉放大器電源。","fitted":"電阻已裝好。開啟電源並檢查靜態電壓。","restore":"請調回原始輸入強度，以便在相同條件下比較。","success":"維修成功。集極的靜態電壓從 8.0 V 降到 4.3 V。在相同的輸入強度下，原先被削平的波峰（虛線）已恢復圓滑（實線）。","colors":{"brown":"棕","black":"黑","red":"紅","gold":"金","yellow":"黃","violet":"紫","grey":"灰"},"inspectEmitter":"檢查電阻 Rᴇ","emitterBranch":"射極支路","recheck":"光看波形還不能確認修復。請對照電路圖檢查兩顆電阻，並量測靜態電壓。"}</script>
+<script type="application/json" id="messages">{"name":"繁體中文","language":"語言","home":"首頁","scope":"示波器","title":"為什麼波峰變平了？","alt":"遊戲電路板上，探棒正靠近電晶體 Q1 的集極。","input":"輸入","output":"輸出","zoom":"放大波形","store":"在 iPhone 或 iPad 上繼續玩","reset":"再玩一次","js":"請啟用 JavaScript 以操作示波器。","intro":"一台剛修過的放大器，輸入是平滑的正弦波，輸出波峰卻被削平了。找出裝錯的電阻並更換，再用原來的輸入強度測試。","diagram":"查看原設計電路圖","spec":"這是 Q1 的集極支路。靜態電流約為 1 mA，交流增益由負回授決定。","generator":"訊號產生器","mute":"關閉輸入訊號","weak":"弱訊號","test":"原始強度","bench":"工作臺","turnOff":"關閉電源","turnOn":"開啟電源","probe":"量測集極電壓","inspect":"檢查電阻 Rᴄ","spares":"替換用電阻","fit":"裝上這顆電阻","verify":"比較維修前後的波形","hint":"需要提示嗎？","off":"放大器已關機，可以更換電阻。","quiet":"輸入訊號已關閉。輸出的水平線表示集極的靜態電壓。","high":"波峰碰到了 9 V 的電源電壓。從靜態電壓到這個上限，還有多少空間？","low":"波谷被削平了。使用這顆電阻時，集極電壓會降得太接近射極電壓。","mask":"弱訊號可以正常通過。調回原始強度，看看故障是否還在。","clean":"波峰和波谷都恢復圓滑了。和原來的波形比較，確認維修結果。","measureHint":"保持電源開啟，關閉輸入訊號，以接地端為基準量測集極電壓。","repairHint":"對照電路圖檢查 Rᴄ。棕、黑、紅代表 1 kΩ，黃、紫、紅代表 4.7 kΩ。換電阻前先關閉電源。","checkHint":"開啟電源，關閉輸入訊號並量測集極電壓，再調回原始輸入強度比較波形。","cutFirst":"更換電阻前，請先關閉放大器電源。","fitted":"電阻已裝好。開啟電源並檢查靜態電壓。","restore":"請調回原始輸入強度，以便在相同條件下比較。","success":"維修成功。集極的靜態電壓從 8.0 V 降到 4.3 V。在相同的輸入強度下，原先被削平的波峰（虛線）已恢復圓滑（實線）。","colors":{"brown":"棕","black":"黑","red":"紅","gold":"金","yellow":"黃","violet":"紫","grey":"灰"},"inspectEmitter":"檢查電阻 Rᴇ","emitterBranch":"射極支路","recheck":"光看波形還不能確認修復。請對照電路圖檢查兩顆電阻，並量測靜態電壓。","guide":{"title":"下一步","start":"黃色波形的頂端被削平了。要找出原因，先關閉輸入訊號，放大器的電源保持開啟。","weak":"訊號太弱時可能看不出故障。先關閉輸入訊號，再量測靜態電壓。","muteAgain":"要檢查新裝的零件，先關閉輸入訊號，電源保持開啟。","probe":"兩條波形都變成水平線了，這是正常的。現在量測電晶體 C 點（集極）的電壓。","eight":"你量到 8 V。電池供應 9 V，所以輸出最多只能再升高 1 V。打開電路圖，看看該檢查哪個零件。","plan":"打開電路圖，查看設計所需的阻值。","inspect":"電路圖上 {part} 的阻值是 {goal}。檢查實際裝上去的電阻。","cut":"{part} 的色環表示 {actual}，設計值卻是 {goal}。更換前先關閉電源。","choose":"電源已關閉。從選單中選擇 {goal} 來更換 {part}。","fit":"你選了 {selected}。把電阻裝上去試試看。","powerTest":"零件裝好了。開啟電源，檢查維修結果。","powerMeasure":"開啟放大器電源，才能量測電壓。","restore":"你量到 {volts}。現在輸出有足夠的空間上下變化。請恢復原始輸入強度。","compare":"把黃色波形和維修前的波形相比。波峰恢復圓滑了嗎？"}}</script>
 </body></html>

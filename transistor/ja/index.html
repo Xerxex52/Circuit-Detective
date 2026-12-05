@@ -17,7 +17,7 @@
   <meta property="og:description" content="修理から戻ってきたアンプに正弦波を入れると、出力波形の山が欠けています。取り付けた抵抗の値が違うようです。部品を特定して交換し、元の入力レベルで確かめましょう。">
   <meta property="og:image" content="https://xerxex52.github.io/Circuit-Detective/assets/transistor-q1.webp">
   <link rel="icon" href="../../assets/icon.webp"><link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../challenge.css?v=repair2"><script defer src="../challenge.js?v=repair2"></script>
+  <link rel="stylesheet" href="../challenge.css?v=guided3"><script defer src="../challenge.js?v=guided3"></script>
 </head>
 <body class="challenge">
 <header><div class="challenge-bar">
@@ -42,6 +42,14 @@
     </details>
   </div>
   <section class="instrument" aria-labelledby="instrument-label">
+    <section class="coach" id="coach" aria-labelledby="coach-title" hidden>
+      <h2 id="coach-title">次にすること</h2>
+      <div aria-live="polite" aria-atomic="true"><p id="instruction"></p></div>
+      <div class="actions">
+        <select id="guide-spare" aria-label="交換用の抵抗" hidden><option value="">交換用の抵抗</option><option value="0.47">470 Ω</option><option value="1">1 kΩ</option><option value="2.2">2.2 kΩ</option><option value="4.7">4.7 kΩ</option><option value="8.2">8.2 kΩ</option></select>
+        <button type="button" id="guide-action">入力信号を切る</button>
+      </div>
+    </section>
     <div class="face"><h2 id="instrument-label">オシロスコープ</h2><button type="button" class="scale" id="zoom" aria-pressed="false" aria-label="波形を拡大する">×1</button></div>
     <figure class="display">
       <svg viewBox="0 0 640 286" role="img" aria-labelledby="trace-title trace-state">
@@ -80,5 +88,5 @@
     </div>
   </section>
 </main>
-<script type="application/json" id="messages">{"name":"日本語","language":"言語","home":"ホーム","scope":"オシロスコープ","title":"なぜ波の山が平らになる？","alt":"ゲームの基板上で、トランジスタQ1のコレクタにプローブを当てている様子。","input":"入力","output":"出力","zoom":"波形を拡大する","store":"iPhone・iPadで続きを遊ぶ","reset":"もう一度試す","js":"オシロスコープを操作するにはJavaScriptを有効にしてください。","intro":"修理から戻ってきたアンプに正弦波を入れると、出力波形の山が欠けています。取り付けた抵抗の値が違うようです。部品を特定して交換し、元の入力レベルで確かめましょう。","diagram":"設計時の回路図を見る","spec":"Q1のコレクタ回路です。無信号時の電流は約1 mAで、交流利得は負帰還で決まります。","generator":"信号発生器","mute":"入力信号を切る","weak":"弱い信号","test":"元のレベル","bench":"作業台","turnOff":"電源を切る","turnOn":"電源を入れる","probe":"コレクタ電圧を測る","inspect":"抵抗 Rᴄ を調べる","spares":"交換用の抵抗","fit":"この抵抗を取り付ける","verify":"修理前後を比較する","hint":"ヒントを見る","off":"アンプの電源が切れています。抵抗を交換できます。","quiet":"入力信号を切りました。出力の水平線は無信号時のコレクタ電圧を表します。","high":"波の山が電源電圧の9 Vに達しています。無信号時の電圧から上にあと何V振れるでしょうか。","low":"波の谷が欠けています。この抵抗では、コレクタ電圧がエミッタ電圧に近づきすぎます。","mask":"弱い信号なら波形はきれいです。元のレベルに戻し、不具合が残っているか確認しましょう。","clean":"山も谷も丸くなりました。修理前の波形と比べてみましょう。","measureHint":"アンプの電源は入れたまま入力信号を切り、GNDを基準にコレクタ電圧を測りましょう。","repairHint":"Rᴄを回路図と比べましょう。茶・黒・赤は1 kΩ、黄・紫・赤は4.7 kΩです。交換前に電源を切ります。","checkHint":"電源を入れて、入力信号を切った状態でコレクタ電圧を測りましょう。元の入力レベルに戻して波形を比較します。","cutFirst":"抵抗を交換する前にアンプの電源を切りましょう。","fitted":"抵抗を取り付けました。電源を入れて無信号時の電圧を確認しましょう。","restore":"同じ条件で比較するため、入力を元のレベルに戻しましょう。","success":"修理完了。無信号時のコレクタ電圧が8.0 Vから4.3 Vに下がりました。同じ入力でも、修理前（破線）に欠けていた山が修理後（実線）は丸くなっています。","colors":{"brown":"茶","black":"黒","red":"赤","gold":"金","yellow":"黄","violet":"紫","grey":"灰"},"inspectEmitter":"抵抗 Rᴇ を調べる","emitterBranch":"エミッタ回路","recheck":"波形だけでは確認できません。両方の抵抗を回路図と比べ、無信号時の電圧を確かめましょう。"}</script>
+<script type="application/json" id="messages">{"name":"日本語","language":"言語","home":"ホーム","scope":"オシロスコープ","title":"なぜ波の山が平らになる？","alt":"ゲームの基板上で、トランジスタQ1のコレクタにプローブを当てている様子。","input":"入力","output":"出力","zoom":"波形を拡大する","store":"iPhone・iPadで続きを遊ぶ","reset":"もう一度試す","js":"オシロスコープを操作するにはJavaScriptを有効にしてください。","intro":"修理から戻ってきたアンプに正弦波を入れると、出力波形の山が欠けています。取り付けた抵抗の値が違うようです。部品を特定して交換し、元の入力レベルで確かめましょう。","diagram":"設計時の回路図を見る","spec":"Q1のコレクタ回路です。無信号時の電流は約1 mAで、交流利得は負帰還で決まります。","generator":"信号発生器","mute":"入力信号を切る","weak":"弱い信号","test":"元のレベル","bench":"作業台","turnOff":"電源を切る","turnOn":"電源を入れる","probe":"コレクタ電圧を測る","inspect":"抵抗 Rᴄ を調べる","spares":"交換用の抵抗","fit":"この抵抗を取り付ける","verify":"修理前後を比較する","hint":"ヒントを見る","off":"アンプの電源が切れています。抵抗を交換できます。","quiet":"入力信号を切りました。出力の水平線は無信号時のコレクタ電圧を表します。","high":"波の山が電源電圧の9 Vに達しています。無信号時の電圧から上にあと何V振れるでしょうか。","low":"波の谷が欠けています。この抵抗では、コレクタ電圧がエミッタ電圧に近づきすぎます。","mask":"弱い信号なら波形はきれいです。元のレベルに戻し、不具合が残っているか確認しましょう。","clean":"山も谷も丸くなりました。修理前の波形と比べてみましょう。","measureHint":"アンプの電源は入れたまま入力信号を切り、GNDを基準にコレクタ電圧を測りましょう。","repairHint":"Rᴄを回路図と比べましょう。茶・黒・赤は1 kΩ、黄・紫・赤は4.7 kΩです。交換前に電源を切ります。","checkHint":"電源を入れて、入力信号を切った状態でコレクタ電圧を測りましょう。元の入力レベルに戻して波形を比較します。","cutFirst":"抵抗を交換する前にアンプの電源を切りましょう。","fitted":"抵抗を取り付けました。電源を入れて無信号時の電圧を確認しましょう。","restore":"同じ条件で比較するため、入力を元のレベルに戻しましょう。","success":"修理完了。無信号時のコレクタ電圧が8.0 Vから4.3 Vに下がりました。同じ入力でも、修理前（破線）に欠けていた山が修理後（実線）は丸くなっています。","colors":{"brown":"茶","black":"黒","red":"赤","gold":"金","yellow":"黄","violet":"紫","grey":"灰"},"inspectEmitter":"抵抗 Rᴇ を調べる","emitterBranch":"エミッタ回路","recheck":"波形だけでは確認できません。両方の抵抗を回路図と比べ、無信号時の電圧を確かめましょう。","guide":{"title":"次にすること","start":"黄色い波の山が平らです。原因を調べるため、まずアンプに入る信号を切りましょう。電源は入れたままにします。","weak":"弱い入力では不具合が見えないことがあります。信号を切って無信号時の電圧を測りましょう。","muteAgain":"交換した部品を調べるため、信号を切ります。電源は入れたままにしましょう。","probe":"どちらの波形も水平になりました。これで正常です。トランジスタのC点（コレクタ）の電圧を測りましょう。","eight":"測定値は8 Vです。電池は9 Vなので、出力はあと1 Vしか上がれません。回路図を開いて調べる部品を確認しましょう。","plan":"回路図を開き、設計上の抵抗値を確認しましょう。","inspect":"回路図では{part}は{goal}です。実際に取り付けられている抵抗を調べましょう。","cut":"{part}の色帯が示す値は{actual}、設計値は{goal}です。交換前に電源を切りましょう。","choose":"電源が切れています。メニューから{goal}を選んで{part}を交換しましょう。","fit":"{selected}を選びました。取り付けて試しましょう。","powerTest":"取り付けました。電源を入れて、修理の結果を確かめましょう。","powerMeasure":"電圧を測るため、アンプの電源を入れましょう。","restore":"測定値は{volts}です。これで出力は上下に振れる余裕ができました。入力を元のレベルに戻しましょう。","compare":"黄色い波形を修理前と比べましょう。山は丸くなりましたか？"}}</script>
 </body></html>
