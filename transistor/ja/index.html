@@ -18,6 +18,7 @@
   <meta property="og:image" content="https://xerxex52.github.io/Circuit-Detective/assets/transistor-q1.webp">
   <link rel="icon" href="../../assets/icon.webp"><link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../challenge.css?v=bench4"><script defer src="../challenge.js?v=bench4"></script>
+<link rel="stylesheet" href="../../simorgh-catalogue.css">
 </head>
 <body class="challenge">
 <header><div class="challenge-bar">
@@ -90,6 +91,9 @@
     </div></details>
     <button id="restart" class="restart" type="button" hidden>↻ &nbsp;もう一度試す</button>
   </section>
+<aside class="simorgh-invite" id="simorgh-apps" aria-label="Simorgh Apps">
+<a class="simorgh-link" href="https://xerxex52.github.io/Simorgh-apps/en/#science"><span class="simorgh-icons" aria-hidden="true"><img src="https://xerxex52.github.io/Simorgh-apps/assets/6806783654.webp" width="52" height="52" alt="" loading="lazy"><img src="https://xerxex52.github.io/Simorgh-apps/assets/6821554480.webp" width="52" height="52" alt="" loading="lazy"></span><span class="simorgh-copy"><span class="simorgh-name">Simorgh Apps</span><strong>ほかの実験も試してみよう</strong><span class="simorgh-blurb">Retro Chip Vaultで古いチップを調べたり、Rouagesで3Dの機械のクランクを回したりできます。</span></span><span class="simorgh-cta">科学アプリを見る（英語）</span></a>
+</aside>
 </main>
 <script type="application/json" id="messages">{"name":"日本語","language":"言語","home":"ホーム","scope":"オシロスコープ","title":"アンプの音がひずむ","alt":"ゲームの基板上で、トランジスタQ1のコレクタにプローブを当てている様子。","input":"入力","output":"出力","zoom":"波形を拡大する","store":"iPhone・iPadで続きを遊ぶ","reset":"もう一度試す","js":"オシロスコープを操作するにはJavaScriptを有効にしてください。","intro":"緑の入力波形は滑らかなのに、黄色い出力波形は山が欠けています。基板のC点をタップして、無信号時の電圧を測りましょう。","diagram":"設計時の回路図を見る","spec":"Q1のコレクタ回路です。無信号時の電流は約1 mAで、交流利得は負帰還で決まります。","generator":"信号発生器","mute":"入力信号を切る","weak":"弱い信号","test":"元のレベル","bench":"作業台","turnOff":"電源を切る","turnOn":"電源を入れる","probe":"コレクタ電圧を測る","inspect":"抵抗 Rᴄ を調べる","spares":"交換用の抵抗","fit":"この抵抗を取り付ける","verify":"修理前後を比較する","hint":"ヒントを見る","off":"アンプの電源が切れています。抵抗を交換できます。","quiet":"入力信号を切りました。出力の水平線は無信号時のコレクタ電圧を表します。","high":"波の山が電源電圧の9 Vに達しています。無信号時の電圧から上にあと何V振れるでしょうか。","low":"波の谷が欠けています。この抵抗では、コレクタ電圧がエミッタ電圧に近づきすぎます。","mask":"弱い信号なら波形はきれいです。元のレベルに戻し、不具合が残っているか確認しましょう。","clean":"山も谷も丸くなりました。修理前の波形と比べてみましょう。","measureHint":"アンプの電源は入れたまま入力信号を切り、GNDを基準にコレクタ電圧を測りましょう。","repairHint":"Rᴄを回路図と比べましょう。茶・黒・赤は1 kΩ、黄・紫・赤は4.7 kΩです。交換前に電源を切ります。","checkHint":"電源を入れて、入力信号を切った状態でコレクタ電圧を測りましょう。元の入力レベルに戻して波形を比較します。","cutFirst":"抵抗を交換する前にアンプの電源を切りましょう。","fitted":"抵抗を取り付けました。電源を入れて無信号時の電圧を確認しましょう。","restore":"同じ条件で比較するため、入力を元のレベルに戻しましょう。","success":"修理完了。無信号時のコレクタ電圧が8.0 Vから4.3 Vに下がりました。同じ入力でも、修理前（破線）に欠けていた山が修理後（実線）は丸くなっています。","colors":{"brown":"茶","black":"黒","red":"赤","gold":"金","yellow":"黄","violet":"紫","grey":"灰"},"inspectEmitter":"抵抗 Rᴇ を調べる","emitterBranch":"エミッタ回路","recheck":"波形だけでは確認できません。両方の抵抗を回路図と比べ、無信号時の電圧を確かめましょう。","demo":{"title":"アンプの音がひずむ","intro":"緑の入力波形は滑らかなのに、黄色い出力波形は山が欠けています。基板のC点をタップして、無信号時の電圧を測りましょう。","probe":"測定","idle":"無信号時の測定値","fitted":"実装部品","plan":"回路図の指定","choose":"電池は9 V。無信号時に8 Vもあると、出力はあと1 Vしか上がれません。実装部品と回路図を比べ、交換する抵抗をタップしましょう。","wrong":"抵抗を交換しましたが、黄色い波形はまだ欠けています。回路図にある値を試しましょう。","right":"新しい抵抗を取り付けました。元の入力レベルで山の形を確かめましょう。","test":"波形をテスト","done":"アンプの修理完了","manual":"手動操作","film":"ゲームの映像を見る","pitch":"消えないLED、電荷が抜けるコンデンサ。作業台では別の回路も待っています。","install":"取り付ける","auto":"作業台は電源を切って部品を交換し、再び電源を入れて測定します。","listen":"アンプの音を聴く","before":"修理前の音","after":"修理後の音"}}</script>
 </body></html>
